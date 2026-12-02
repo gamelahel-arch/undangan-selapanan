@@ -46,6 +46,10 @@ img{max-width:100%;display:block}
 @supports((-webkit-background-clip:text) or (background-clip:text)){
   .foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
+/* Nama bayi: emas gelap solid + shadow supaya tidak "menerawang" di krem */
+.hero-name{font-size:clamp(1.8rem,7vw,3.4rem);line-height:1.12;letter-spacing:.06em;
+  color:var(--emas-lo)!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+  -webkit-text-fill-color:var(--emas-lo)!important;text-shadow:0 2px 1px rgba(255,255,255,.6),0 3px 14px rgba(138,106,20,.28)}
 .wrap{width:min(100% - 44px,980px);margin:0 auto;padding:clamp(64px,10vh,110px) 0}
 .center{text-align:center}
 .hair{width:56px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--emas),transparent)}
@@ -323,7 +327,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
     <div class="reveal">
       <svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3.6 14.4L38 20l-14.4 3.6L20 38l-3.6-14.4L2 20l14.4-3.6z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
       <p class="eyebrow">Selamat Datang</p>
-      <h2 class="foil" data-k="child.name">LORETTA HELENA ELVATA</h2>
+      <h2 class="foil hero-name" data-k="child.name">LORETTA HELENA ELVATA</h2>
       <div class="parents-block">
         <p class="parents-label">Putri dari</p>
         <p class="parent-name" id="parentFather">LAHEL HARDIANTO ELVATA</p>
