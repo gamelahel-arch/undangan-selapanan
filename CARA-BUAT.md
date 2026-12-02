@@ -4,6 +4,31 @@ Sumber pola: undangan Lovable Bos yang live `https://seven-blessings-suite.lovab
 (TanStack Start + Vite + React + TS + Tailwind). Template hasil: `index.html` — satu file,
 tanpa npm, tanpa akun Lovable, bisa di-host gratis.
 
+## Pembaruan 2026-12-02 (KWI-3)
+
+- Buku tamu **tidak lagi localStorage**: tersimpan di Supabase tabel `ucapan_selamat`
+  (kolom `nama`, `ucapan`, `created_at`) via REST dengan kunci publishable yang sudah ada
+  di `CONFIG.SUPABASE_ANON` + `SUPABASE_URL`. Baris terbaru tampil di S5, fallback lokal
+  dipakai hanya saat REST gagal.
+- Semua nama anak di S1/S5 diambil dari `CONFIG.child.name` — tidak ada nama hardcoded.
+- `?tamu=Nama` mengisi sapaan splash, fallback `Bapak/Ibu/Saudara/i`.
+- Foto splash otomatis dipakai jika `CONFIG.photos.hero` diisi (auto, bukan lazy);
+  jika kosong tampil ornamen ✦ (bukan teks "placeholder").
+- Baris tanggal lahir (`#bornLine`) dan tombol WA (`#waBtn`) hanya muncul jika field
+  `CONFIG.child.bornDate` / `CONFIG.contact.wa` berisi — tidak ada `...` yang terekspos
+  ke tamu. Tombol WA memakai `https://wa.me/<nomor>` + pesan berisi nama tamu.
+- Perbaikan mobile 390×844: `min-height:100svh`, kartu sesi seragam 72px, waktu WIB
+  tidak orphan, grid CTA 2 kolom (1 kolom saat WA kosong), tap target ≥48px,
+  ruang aman FAB, `overflow-wrap` untuk nama panjang, kontras eyebrow dinaikkan.
+- QA browser lokal: `python -m http.server 8765`, buka `?tamu=Keluarga%20Test`,
+  klik BUKA UNDANGAN → semua reveal masuk; submit buku tamu → baris masuk Supabase
+  (data uji sudah dihapus). Tidak ada overflow horizontal di 390×844.
+
+Data yang **masih kosong / perlu diisi dari sumber sah** sebelum dibagikan:
+`child.bornDate`, `child.bornTime`, `contact.wa`, `photos.hero`,
+`event.quote` (ayat), `prayer.text`, dan `schedule.iso` untuk countdown.
+Dilarang mengarang nilai.
+
 ## Resep 8 langkah
 
 1. Satu file `index.html`; jangan buat `node_modules`, `vite.config`, atau build step.
