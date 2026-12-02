@@ -264,7 +264,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
   <svg class="corner tr"><use href="#flourish"/></svg>
   <svg class="corner br"><use href="#flourish"/></svg>
   <svg class="corner bl"><use href="#flourish"/></svg>
-  <div class="inner">
+  <div class="inner" onclick="var s=document.getElementById('splash');if(s&&s.remove){s.remove();}else if(s){s.style.display='none';}document.body.style.overflow='auto';document.body.classList.add('opened');">
     <button type="button" class="open-all" aria-label="Buka undangan">
       <span class="seal" id="archCover" aria-hidden="true"><span class="mono">L</span><span class="star">✦ ✦ ✦</span></span>
       <span class="seal-cta">Buka Undangan</span>
@@ -547,7 +547,8 @@ if (openAll) openAll.addEventListener('click', doOpen);
 /* Seluruh kotak splash .inner juga bisa diklik (di beberapa browser Android, tap
    pada area pembungkus tidak selalu menembus tombol) — tambah listener di .inner
    agar satu tap di mana pun dalam kotak splash langsung buka. */
-document.querySelector('#splash .inner')?.addEventListener('click', doOpen);
+var innerSplash = document.querySelector('#splash .inner');
+if (innerSplash) innerSplash.addEventListener('click', doOpen);
 
 /* ===== Buku tamu Supabase ===== */
 const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
