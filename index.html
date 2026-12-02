@@ -23,6 +23,7 @@
   --serif:'Playfair Display',Georgia,serif;
   --sans:'Jost',system-ui,sans-serif;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  --batik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238A6A14' stroke-width='1' opacity='.18'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='90' cy='30' r='18'/%3E%3Ccircle cx='90' cy='30' r='10'/%3E%3Ccircle cx='30' cy='90' r='18'/%3E%3Ccircle cx='30' cy='90' r='10'/%3E%3Ccircle cx='90' cy='90' r='18'/%3E%3Ccircle cx='90' cy='90' r='10'/%3E%3Cpath d='M60 0 L78 18 L60 36 L42 18 Z M60 84 L78 102 L60 120 L42 102 Z M0 60 L18 78 L36 60 L18 42 Z M84 60 L102 78 L120 60 L102 42 Z'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,6 +32,7 @@ body{
   background:
     radial-gradient(ellipse at 12% 0%,rgba(201,162,39,.10),transparent 55%),
     radial-gradient(ellipse at 100% 100%,rgba(146,168,139,.12),transparent 50%),
+    var(--batik),
     var(--noise),var(--krem);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
@@ -156,8 +158,10 @@ p{line-height:1.8;margin:0 0 1em}
 #s1 .wrap{text-align:center;position:relative}
 #s1 .crest{width:34px;height:34px;margin:0 auto 18px;color:var(--emas)}
 #s1 h2{font-size:clamp(2.2rem,8.4vw,3.9rem);line-height:1.02;margin:.18em 0 0}
-.parents{display:flex;align-items:center;justify-content:center;gap:14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:22px auto 0;max-width:40ch;line-height:1.9}
-.parents::before,.parents::after{content:"";height:1px;flex:1;max-width:54px;background:var(--line)}
+.parents-block{margin:16px auto 0;text-align:center}
+.parents-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.parent-name{font-family:var(--serif);font-size:clamp(.95rem,3.2vw,1.12rem);letter-spacing:.04em;color:var(--ink-3);margin:0;line-height:1.45}
+.parent-amp{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--emas-lo);margin:4px 0;line-height:1}
 .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.12rem,4.6vw,1.5rem);color:var(--ink-3);margin:28px auto 0;max-width:23ch;line-height:1.55}
 .date-line{display:inline-flex;align-items:center;gap:14px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:32px}
 .date-line::before,.date-line::after{content:"";width:26px;height:1px;background:var(--emas);opacity:.6}
@@ -168,7 +172,7 @@ p{line-height:1.8;margin:0 0 1em}
 
 /* S2 */
 .editorial{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(26px,5vw,64px);align-items:center;text-align:left}
-.numeral{font-family:var(--serif);font-size:clamp(5.5rem,20vw,12rem);line-height:.9;letter-spacing:-.04em;margin:0;padding:.08em 0 .02em;overflow:visible}
+.numeral{font-family:var(--serif);font-size:clamp(5.5rem,22vw,11rem);line-height:1;letter-spacing:-.035em;margin:0;padding:.12em 0 .04em;overflow:visible;max-width:100%;display:block}
 .numeral-cap{display:block;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-top:18px}
 .editorial h2{margin:0 0 18px}
 .editorial .lead{font-family:var(--serif);font-size:clamp(1.06rem,3.6vw,1.25rem);color:var(--ink-3);line-height:1.7}
@@ -237,7 +241,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
 
 @media(max-width:720px){
   .editorial,.event-grid{grid-template-columns:1fr}
-  .numeral{font-size:clamp(5rem,24vw,8rem);line-height:.92}
+  .numeral{font-size:clamp(4.6rem,22vw,7.4rem);line-height:1;padding:.14em 0 .04em}
   .editorial{gap:18px;text-align:center}
   .editorial > div:first-child{display:flex;flex-direction:column;align-items:center}
   .big-date{font-size:clamp(5.8rem,28vw,8.5rem);line-height:.92}
@@ -248,7 +252,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
 }
 @media(max-width:360px){
   .detail-row{grid-template-columns:68px 1fr;gap:12px}
-  .parents{font-size:9px;letter-spacing:.16em}
+.parents-block{margin:16px auto 0;text-align:center}
 }
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}#splash{display:none}body{overflow:auto}</style></noscript>
@@ -300,7 +304,12 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
       <svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3.6 14.4L38 20l-14.4 3.6L20 38l-3.6-14.4L2 20l14.4-3.6z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
       <p class="eyebrow">Selamat Datang</p>
       <h2 class="foil" data-k="child.name">LORETTA HELENA ELVATA</h2>
-      <p class="parents" id="parentLine">Putri dari LAHEL HARDIANTO ELVATA &amp; MARIA EPIFANIA WARIH DWIWIJAYANTI</p>
+      <div class="parents-block">
+        <p class="parents-label">Putri dari</p>
+        <p class="parent-name" id="parentFather">LAHEL HARDIANTO ELVATA</p>
+        <p class="parent-amp">&amp;</p>
+        <p class="parent-name" id="parentMother">MARIA EPIFANIA WARIH DWIWIJAYANTI</p>
+      </div>
       <p class="tagline" data-k="event.tagline">35 hari penuh cerita, penuh kasih.</p>
       <p class="date-line"><span data-k="schedule.day">Rabu</span><span>·</span><span data-k="schedule.date">16 Desember 2026</span></p>
       <p class="note" id="bornLine" hidden></p>
@@ -460,7 +469,9 @@ if (isFilled(CONFIG.location.mapsUrl)) { mapBtn.href = CONFIG.location.mapsUrl; 
 else { mapBtn.textContent = 'Lokasi belum diisi'; mapBtn.setAttribute('aria-disabled','true'); }
 
 /* Orang tua */
-$('#parentLine').textContent = 'Putri dari ' + CONFIG.parents.father + ' & ' + CONFIG.parents.mother;
+var pf = $('#parentFather'); var pm = $('#parentMother');
+if (pf) pf.textContent = CONFIG.parents.father;
+if (pm) pm.textContent = CONFIG.parents.mother;
 
 /* Tanggal besar diturunkan dari CONFIG.schedule.date — bukan data baru */
 $('#bigDay').textContent = CONFIG.schedule.day;
