@@ -472,7 +472,8 @@ if (isFilled(CONFIG.music)) {
 }
 
 /* Buka undangan: satu gesture, lalu halaman tenang */
-$('#openBtn').addEventListener('click', () => {
+const openBtn = $('#openBtn');
+const doOpen = () => {
   document.body.classList.add('opened');
   $('#splash').classList.add('gone');
   if (isFilled(CONFIG.music)) audio.play().then(() => { const b=$('#musicBtn'); b.textContent='❚❚'; b.setAttribute('aria-pressed','true'); }).catch(()=>{});
@@ -483,7 +484,9 @@ $('#openBtn').addEventListener('click', () => {
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     document.querySelectorAll('#s1 .reveal').forEach(el => el.classList.add('in'));
   }, 80);
-});
+};
+openBtn.addEventListener('click', doOpen);
+openBtn.addEventListener('touchstart', doOpen, {passive:true});
 
 /* ===== Buku tamu Supabase ===== */
 const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
