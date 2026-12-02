@@ -55,7 +55,7 @@ img{max-width:100%;display:block}
   background:
     radial-gradient(ellipse at 50% 28%,#3A2817 0%,var(--ink) 56%,#120C07 100%),
     var(--noise);
-  color:var(--krem);
+  color:var(--krem);overflow:hidden;
 }
 #splash.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease}
 #splash .inner{
@@ -74,7 +74,22 @@ img{max-width:100%;display:block}
   width:86px;height:86px;margin:0 auto 22px;border-radius:50%;
   border:1px solid rgba(201,162,39,.75);display:grid;place-items:center;position:relative;
   color:var(--emas-hi);box-shadow:0 0 0 6px rgba(201,162,39,.06),0 0 40px -12px rgba(201,162,39,.6);
+  cursor:pointer;
 }
+.open-all{
+  position:relative;z-index:2;margin:0 auto 8px;border:0;padding:0;background:transparent;
+  width:fit-content;display:grid;justify-items:center;gap:10px;cursor:pointer;
+}
+.open-all .seal{margin:0}
+#archCover img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.seal-cta{
+  font:500 11px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--emas-hi);
+  padding:9px 22px;border:1px solid rgba(201,162,39,.6);border-radius:2px;background:rgba(201,162,39,.08);
+  min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+}
+.open-all:active .seal-cta{background:rgba(201,162,39,.2)}
+.open-all:active .seal{transform:scale(.97)}
+.open-all:focus-visible{outline:2px solid var(--emas-hi);outline-offset:4px}
 .seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(201,162,39,.35)}
 .seal .mono{font-family:var(--serif);font-size:2.1rem;line-height:1;margin-top:-2px}
 .seal .star{position:absolute;bottom:9px;font-size:7px;letter-spacing:.34em;color:var(--emas);padding-left:.34em}
@@ -239,7 +254,10 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
   <svg class="corner br"><use href="#flourish"/></svg>
   <svg class="corner bl"><use href="#flourish"/></svg>
   <div class="inner">
-    <div class="seal" id="archCover" aria-hidden="true"><span class="mono">L</span><span class="star">✦ ✦ ✦</span></div>
+    <button type="button" class="open-all" aria-label="Buka undangan">
+      <span class="seal" id="archCover" aria-hidden="true"><span class="mono">L</span><span class="star">✦ ✦ ✦</span></span>
+      <span class="seal-cta">Buka Undangan</span>
+    </button>
     <p class="kicker">Undangan Digital · Selapanan</p>
     <h1>Selapanan</h1>
     <p class="child" data-k="child.name">LORETTA HELENA ELVATA</p>
@@ -392,7 +410,7 @@ if (isFilled(CONFIG.photos.hero)) {
   const img = document.createElement('img');
   img.src = CONFIG.photos.hero; img.alt = CONFIG.child.name; img.decoding = 'async';
   const cover = $('#archCover');
-  if (cover) cover.replaceWith(img);
+  if (cover) cover.append(img);
 }
 
 /* Tanggal lahir: kondisional */
@@ -487,6 +505,11 @@ const doOpen = () => {
 };
 openBtn.addEventListener('click', doOpen);
 openBtn.addEventListener('touchstart', doOpen, {passive:true});
+const openAll = document.querySelector('.open-all');
+if (openAll) {
+  openAll.addEventListener('click', doOpen);
+  openAll.addEventListener('touchstart', doOpen, {passive:true});
+}
 
 /* ===== Buku tamu Supabase ===== */
 const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
