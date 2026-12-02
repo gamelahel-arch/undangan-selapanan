@@ -148,6 +148,7 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
 
 <footer>Undangan Digital Selapanan — Loretta Helena Elvata © 2026</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 /* ====== ISI DI SINI SAJA. Semua "..." wajib diganti sebelum dipakai. ====== */
 const CONFIG = {
@@ -229,29 +230,51 @@ $('#openBtn').addEventListener('click', () => {
   }, 60);
 });
 
-const KEY = 'selapan-guestbook';
-let entries = [];
-try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { entries = []; }
-function renderGb(){
-  const box = $('#gbList'); box.textContent = '';
-  if (!entries.length) { box.textContent = 'Belum ada ucapan.'; return; }
-  entries.forEach(e => {
-    const row = document.createElement('div');
-    row.style.cssText = 'padding:8px 0;border-bottom:1px solid rgba(201,162,39,.2)';
-    const who = document.createElement('b'); who.textContent = e.n;
-    row.appendChild(who); row.appendChild(document.createElement('br'));
-    row.appendChild(document.createTextNode(e.m)); box.appendChild(row);
-  });
+const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFybHJobHRnZmh4cXdiZG9hcXlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3ODEzMzgsImV4cCI6MjEwMTM1NzMzOH0.TCxzLVuPeuZ8YSi6LZth0--da-aW4-iy92GhiLEyabM';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+async function loadGb(){
+  const box = $('#gbList'); box.textContent = 'Memuat ucapan...';
+  try {
+    const { data, error } = await sb.from('ucapan_selamat')
+      .select('nama,ucapan,created_at').order('created_at',{ascending:false}).limit(40);
+    if (error) throw error;
+    box.textContent = '';
+    if (!data.length) { box.textContent = 'Belum ada ucapan.'; return; }
+    data.forEach(e => {
+      const row = document.createElement('div');
+      row.style.cssText = 'padding:8px 0;border-bottom:1px solid rgba(201,162,39,.2)';
+      const who = document.createElement('b'); who.textContent = e.nama;
+      row.appendChild(who); row.appendChild(document.createElement('br'));
+      row.appendChild(document.createTextNode(e.ucapan));
+      const when = document.createElement('span');
+      when.style.cssText = 'font-size:.78rem;opacity:.65';
+      when.textContent = new Date(e.created_at).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'});
+      row.appendChild(when); box.appendChild(row);
+    });
+  } catch(err){
+    box.textContent = 'Gagal memuat ucapan - coba lagi nanti.';
+    console.error(err);
+  }
 }
-$('#gbForm').addEventListener('submit', e => {
+
+$('#gbForm').addEventListener('submit', async e => {
   e.preventDefault();
   const n = $('#gbName').value.trim(), m = $('#gbMsg').value.trim();
   if (!n || !m) return;
-  entries.unshift({ n, m, at: Date.now() });
-  localStorage.setItem(KEY, JSON.stringify(entries.slice(0, 50)));
-  e.target.reset(); renderGb();
+  const btn = e.target.querySelector('button');
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim...';
+  try {
+    const { error } = await sb.from('ucapan_selamat').insert({ nama: n, ucapan: m });
+    if (error) throw error;
+    e.target.reset(); loadGb();
+  } catch(err){
+    btn.disabled = false; btn.textContent = old;
+    alert('Gagal kirim ucapan: ' + (err.message || err));
+  }
 });
-renderGb();
+loadGb();
 </script>
 </body>
 </html>
