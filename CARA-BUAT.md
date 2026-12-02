@@ -233,3 +233,44 @@ dan satu animasi signature (`.reveal` + IntersectionObserver). Menambah 4 CDN de
 parallax/slider akan merusak prinsip itu dan berisiko pada HP entry-level. Pola yang tetap
 diambil dari riset: link personal `?tamu=`, urutan S1–S5, tombol Maps, RSVP WA, buku tamu
 realtime, dan pengaman `prefers-reduced-motion` / `<noscript>` (dua terakhir sudah ada).
+
+---
+
+## Lampiran D — Cara meniru undangan digital profesional (riset 2026-12-02)
+
+**Pola pembuka (opening veil/seal)**  
+- Pakai **segel/kaca tertutup** yang bergeser/terangkat saat klik — bukan fade biasa. Contoh: Wedsy demo *luxury* menampilkan segel monogram yang berputar halus lalu tirai clip-path naik (1). ForeverTale gunakan veil transparan dengan animasi shear (2).
+
+**Rasa bahan (paper/foil feel)**  
+- Latar `background: var(--noise) + radial gradient` meniru tekstur kertas; emas sebagai **foil gradient** (`linear-gradient 115°`) bukan warna flat (3). Awwwards sites *Zane & Zoe* & *Michelle & Tonye* memakai noise halus + foil teks headline (4)(5).
+
+**Tipografi editorial**  
+- Serif display (Playfair/Cormorant) untuk judul & numeral besar; sans ringan (Jost/Inter) untuk body. Numeral `"35"` jadi hero visual, bukan kartu (3)(4). Hindari >2 font; hindari font sistem.
+
+**Satu gerakan per momen (restrained motion)**  
+- Hanya **satu animasi signature**: reveal saat scroll (IntersectionObserver) + micro-sheen pada tombol emas. Jangan pakai parallax, GSAP, Swiper, Lenis — biarkan halaman diam agar terasa premium (4)(5). `prefers-reduced-motion` wajib.
+
+**Layout asimetris & white space**  
+- Grid editorial 2 kolom tak simetris (numeral kiri, copy kanan) — bukan 3 kartu simetris (3)(4). Ruang putih meluas: padding atas/bawah ≥ 64px, max-width 980px.
+
+**Personalisasi per tamu**  
+- Query param `?tamu=` mengubah sapaan, pesan WA, dan judul dokumen — bukan copy-paste statis (1)(2). Tambahkan `?src=` untuk tracking jika perlu.
+
+**Checklist implementasi single-file (tanpa build)**  
+1. `CONFIG` tunggal di atas file; semua teks dari situ.  
+2. CSS variables untuk palet, foil, noise (data-URI SVG).  
+3. Splash: segel `#archCover` + `clip-path:inset` curtain; tombol foil sheen.  
+4. S1–S5 pakai `<section min-height:100svh>` + grid asimetris.  
+5. Numeral hero (`font-size:clamp(7rem,25vw,12rem)`) dengan foil.  
+6. Timeline sesi dengan border-left + dot, bukan kartu.  
+7. Foto: frame putih + border emas tipis; placeholder ornamen ✦.  
+8. Buku tamu: form underline + daftar quote cards; Supabase RLS.  
+9. `prefers-reduced-motion` menonaktifkan transition/animation; `<noscript>` tampilkan konten.  
+10. Deploy: GitHub Pages / Vercel statis — nol build step.
+
+**Sumber (dicek HTTP 200 pada 2026-12-02)**  
+[1] `https://veiloria.app/blog/luxury-digital-wedding-invitations`  
+[2] `https://theforevertale.com/blog/digital-wedding-invitations-2026-trends`  
+[3] `https://wedsy.co/i/demo-luxury` (demo interaktif, pola segel/foil/veil)  
+[4] `https://marryio.id/blog/trend-desain-undangan-digital-2026`  
+[5] `https://www.awwwards.com/sites/zane-zoe` & `https://www.awwwards.com/sites/michelle-tonye-wedding-day`
