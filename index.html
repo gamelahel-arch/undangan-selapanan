@@ -17,52 +17,65 @@ body{margin:0;overflow:hidden;color:var(--ink);font-family:Jost,system-ui,sans-s
  radial-gradient(circle at 88% 82%,rgba(201,162,39,.18),transparent 36%),var(--krem)}
 body.opened{overflow-y:auto}
 .serif{font-family:'Playfair Display',Georgia,serif}
-.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
-.wrap{max-width:720px;margin:auto;padding:64px 22px}
+.eyebrow{font-size:clamp(9px,2.5vw,11px);letter-spacing:clamp(.18em,1.1vw,.34em);text-transform:uppercase;color:#6B5C4A;text-wrap:balance;line-height:1.5}
+.wrap{max-width:720px;margin:auto;padding:48px 22px}
 .center{text-align:center}
 
 /* Splash */
 #splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:24px 0;background:var(--krem);transition:opacity .8s ease,visibility 0s linear .8s}
 #splash.gone{opacity:0;visibility:hidden;pointer-events:none}
 #splash .inner{width:min(92vw,380px);text-align:center}
-.arch{height:250px;border:1px solid rgba(201,162,39,.55);border-radius:190px 190px 14px 14px;display:grid;place-items:center;margin:26px auto;color:var(--muted);font-size:12px;letter-spacing:.12em;background:rgba(255,255,255,.38)}
+.arch{height:250px;border:1px solid rgba(201,162,39,.55);border-radius:190px 190px 14px 14px;display:grid;place-items:center;margin:26px auto;color:var(--muted);font-size:12px;letter-spacing:.12em;background:rgba(255,255,255,.38);overflow:hidden}
 .arch span{padding:0 18px}
-#openBtn{margin-top:8px;border:0;border-radius:999px;background:var(--coklat);color:#fff;padding:14px 34px;font:500 13px Jost,sans-serif;letter-spacing:.22em;cursor:pointer}
+.arch img{width:100%;height:100%;object-fit:contain;object-position:center}
+#openBtn{margin-top:8px;min-height:50px;border:0;border-radius:999px;background:var(--coklat);color:#fff;padding:0 34px;font:500 13px Jost,sans-serif;letter-spacing:.22em;cursor:pointer}
 #openBtn:hover{background:#6d4822}
+#openBtn:active{transform:scale(.98)}
 @media(max-height:600px){.arch{height:140px;margin:14px auto}#splash .inner h1{font-size:2rem}#splash{padding:8px 0}}
 
 /* Reveal: satu animasi signature, tanpa library eksternal */
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
 
-section{min-height:70vh;display:flex;align-items:center}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:.35em 0}
+section{min-height:100svh;display:flex;align-items:center}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:.35em 0;overflow-wrap:break-word}
 h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.05}
 h2{font-size:clamp(1.9rem,6vw,2.8rem)}
+h2[data-k]{font-size:clamp(1.5rem,6.5vw,2.8rem);line-height:1.18}
 p{line-height:1.75}
 .doa{font-size:clamp(1.05rem,4vw,1.35rem);font-style:italic;color:var(--coklat)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0}
 .card{background:rgba(255,255,255,.55);border:1px solid rgba(201,162,39,.28);border-radius:18px;padding:18px 12px}
 .card b{display:block;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--coklat);margin-top:8px}
-.btn{display:inline-block;margin:8px 6px 0;border:1px solid var(--emas);border-radius:999px;padding:11px 22px;color:var(--coklat);text-decoration:none;font-size:13px;background:rgba(255,255,255,.6);cursor:pointer}
+.card.wide{grid-column:1/-1}
+.btn{display:inline-block;margin:8px 6px 0;border:1px solid var(--emas);border-radius:999px;min-height:48px;padding:11px 22px;color:var(--coklat);text-decoration:none;font-size:13px;background:rgba(255,255,255,.6);cursor:pointer;text-wrap:balance}
 .btn:hover{background:rgba(201,162,39,.14)}
+.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cta-row:has(#waBtn[hidden]){grid-template-columns:1fr}
+.cta-row .btn{margin:0;width:100%}
+@media(max-width:360px){.cta-row{grid-template-columns:1fr}}
+.wib{white-space:nowrap;display:block;margin-top:6px;color:var(--muted);font-size:13px}
+#sessions b{display:block;font-size:13px;line-height:1.4}
+#sessions > div{min-height:72px;display:flex;flex-direction:column;justify-content:center}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:26px}
 .ph{aspect-ratio:4/5;border:1px dashed rgba(168,195,160,.9);border-radius:20px;display:grid;place-items:center;color:var(--muted);font-size:11px;background:rgba(255,255,255,.35)}
 .orn{color:var(--emas);letter-spacing:.5em;font-size:13px}
 input,textarea{width:100%;border:1px solid rgba(201,162,39,.4);border-radius:12px;padding:12px;font:inherit;background:rgba(255,255,255,.7);margin:6px 0 14px;color:var(--ink)}
 .note{font-size:12px;color:var(--muted)}
 #musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--emas);background:rgba(255,255,255,.85);cursor:pointer}
-footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted)}
+footer{padding:calc(34px + 96px) 20px 60px;text-align:center;font-size:12px;color:var(--muted)}
+.guestbook{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+#countdown{margin-top:14px;color:var(--coklat)}
 </style>
 </head>
 <body>
 <div id="splash">
   <div class="inner">
-    <div class="eyebrow">Selapanan — Perayaan 35 Hari Si Kecil</div>
+    <div class="eyebrow">Selapanan · 35 Hari Si Kecil</div>
     <h1 class="serif">Selapanan</h1>
     <p class="serif" style="font-size:1.15rem;margin-top:-6px" data-k="child.name">...</p>
-    <div class="arch"><span>Foto si kecil — taruh di media/foto.jpg</span></div>
-    <p class="eyebrow">Kepada Yth. <span class="js-guest">...</span></p>
+    <div class="arch" id="archCover"><span class="serif" style="font-size:3.4rem;color:var(--emas)">✦</span></div>
+    <p class="eyebrow">Kepada <span class="js-guest">Bapak/Ibu/Saudara/i</span></p>
     <button id="openBtn" type="button">BUKA UNDANGAN</button>
   </div>
 </div>
@@ -78,6 +91,7 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
       <p class="note" id="parentLine"></p>
       <p class="serif doa" data-k="event.tagline">...</p>
       <p class="note" data-k="schedule.date">...</p>
+      <p class="note" id="bornLine" hidden></p>
       <p class="note">Selapanan — 35 hari setelah kelahiran</p>
       <div class="orn">✦ ✦ ✦</div>
     </div>
@@ -102,7 +116,7 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
       <div class="grid">
         <div class="card"><span class="eyebrow">Hari</span><b data-k="schedule.day">...</b></div>
         <div class="card"><span class="eyebrow">Tanggal</span><b data-k="schedule.date">...</b></div>
-        <div class="card"><span class="eyebrow">Tempat</span><b data-k="location.name">...</b></div>
+        <div class="card wide"><span class="eyebrow">Tempat</span><b data-k="location.name">...</b></div>
       </div>
       <div id="sessions" class="note"></div>
       <p data-k="location.address">...</p>
@@ -114,7 +128,7 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   <!-- S4 DOA & AQIQAH -->
   <section id="s4"><div class="wrap">
     <div class="reveal">
-      <p class="eyebrow center">Harapan untuk Loretta</p>
+      <p class="eyebrow center">Harapan untuk <span data-k="child.name">...</span></p>
       <p class="doa center">Tumbuh sehat, ceria, dan selalu dikelilingi kasih keluarga.</p>
       <p class="note center">Terima kasih sudah menjadi bagian dari hari istimewa ini.</p>
       <div class="photos">
@@ -131,9 +145,12 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
       <p class="eyebrow">Terima Kasih</p>
       <h2>Sampai Jumpa</h2>
       <p class="note">Kehadiran dan ucapan Bapak/Ibu/Saudara/i membuat hari ini lebih bermakna.</p>
-      <a class="btn" href="#gbForm">Tulis Ucapan</a>
+      <div class="cta-row">
+        <a class="btn" href="#gbForm">Tulis Ucapan</a>
+        <a class="btn" id="waBtn" href="#" hidden>Konfirmasi Kehadiran</a>
+      </div>
 
-      <div style="margin:46px auto 0;max-width:460px;text-align:left">
+      <div class="guestbook" style="margin:46px auto 0;max-width:460px;text-align:left">
         <p class="eyebrow center">Buku Tamu</p>
         <form id="gbForm">
           <input id="gbName" maxlength="60" placeholder="Nama (isi sendiri)">
@@ -146,7 +163,7 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   </div></section>
 </main>
 
-<footer>Undangan Digital Selapanan — Loretta Helena Elvata © 2026</footer>
+<footer>Undangan Digital Selapanan — <span data-k="child.name">...</span> © 2026</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -178,8 +195,30 @@ document.querySelectorAll('[data-k]').forEach(el => {
   el.textContent = (CONFIG[group] && CONFIG[group][key]) || "...";
 });
 
-const guest = new URLSearchParams(location.search).get('tamu') || CONFIG.guest || "...";
+const guest = new URLSearchParams(location.search).get('tamu') || CONFIG.guest || "Bapak/Ibu/Saudara/i";
 document.querySelectorAll('.js-guest').forEach(el => el.textContent = guest);
+
+// Foto cover: hanya dipasang kalau CONFIG.photos.hero diisi (object-contain, tidak crop)
+if (isFilled(CONFIG.photos.hero)) {
+  const img = document.createElement('img');
+  img.src = CONFIG.photos.hero; img.alt = CONFIG.child.name; img.decoding = 'async';
+  $('#archCover').replaceChildren(img);
+}
+
+// Tanggal lahir hanya muncul kalau diisi — tidak mengarang data
+if (isFilled(CONFIG.child.bornDate)) {
+  const bl = $('#bornLine'); bl.hidden = false;
+  bl.textContent = 'Lahir ' + CONFIG.child.bornDate +
+    (isFilled(CONFIG.child.bornTime) ? ' pukul ' + CONFIG.child.bornTime : '');
+}
+
+// Tombol konfirmasi WA hanya muncul kalau nomor diisi
+if (isFilled(CONFIG.contact.wa)) {
+  const wb = $('#waBtn'); wb.hidden = false;
+  const pesan = `Assalamu'alaikum, saya ${guest} akan hadir di Selapanan ${CONFIG.child.name}.`;
+  wb.href = 'https://wa.me/' + CONFIG.contact.wa.replace(/\D/g,'') + '?text=' + encodeURIComponent(pesan);
+  wb.target = '_blank'; wb.rel = 'noopener noreferrer';
+}
 
 const mapBtn = $('#mapBtn');
 if (isFilled(CONFIG.location.mapsUrl)) { mapBtn.href = CONFIG.location.mapsUrl; }
@@ -193,7 +232,7 @@ CONFIG.sessions.forEach(s => {
   const row = document.createElement('div');
   row.style.cssText = 'margin:10px 0;padding:14px 16px;border:1px solid rgba(201,162,39,.28);border-radius:16px;background:rgba(255,255,255,.55)';
   const who = document.createElement('b'); who.textContent = s.label;
-  const when = document.createElement('span'); when.textContent = ' — ' + s.time;
+  const when = document.createElement('span'); when.className = 'wib'; when.textContent = s.time;
   row.append(who, when); sess.appendChild(row);
 });
 
