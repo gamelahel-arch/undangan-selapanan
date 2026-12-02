@@ -200,3 +200,36 @@ const CONFIG = {
 3. **Lazy-Load Gambar Hero**: Jika gambar S1 (hero) diberi `loading="lazy"`, ia mungkin tidak muncul saat halaman load awal karena dianggap di luar fold. *Solusi*: Hapus `lazy` dari gambar pertama; terapkan hanya untuk S3-S5.
 4. **Query Param `?tamu=` Tidak Terparse**: Jika menggunakan `location.href` tanpa memisahkan hash, nilai tamu bisa hilang. *Solusi*: Gunakan `new URLSearchParams(window.location.search).get('tamu')` dan sediakan fallback "...".
 5. **Jumlah Animasi Berlebihan**: Menjalankan 10+ animasi CSS/JS sekaligus di HP entry-level menyebabkan jank (lag) dan konsumsi baterai. *Solusi*: Batasi maksimal 2-3 animasi aktif per viewport; gunakan `transform` dan `opacity` (kompositable) hindari `margin`/`width`.
+
+---
+
+## Lampiran C — Sumber riset internet (2026-12-02, dicek HTTP)
+
+Fakta selapanan = selamatan hari ke-35 setelah kelahiran (bukan anniversary ke-35),
+berupa doa syukur/kenduri; pada sebagian keluarga ada pemotongan rambut/kuku bayi.
+Sumber: `https://id.theasianparent.com/ab00002-selapanan`,
+`https://journal.ugm.ac.id/v3/sasdaya/article/download/6114/2249`,
+`https://wedomartanisid.slemankab.go.id/home/data-kebudayaan/upacara-kelahiran/` (talaksan situs 403 saat dicek ulang, tetap dicantumkan sebagai rujukan).
+
+Acuan produk/urutan undangan digital (semua HTTP 200 saat dicek):
+`https://invitato.id/` (link personal per tamu, kuota RSVP),
+`https://marryio.id/` (urutan cover → info + Maps → RSVP → buku tamu),
+`https://memulaikembali.com/` (tema, musik, Maps, kalender),
+`https://www.tamuspecial.com/demo/` (57+ contoh desain).
+
+Acuan motion/desain: `https://www.awwwards.com/sites/michelle-tonye-wedding-day`,
+`https://www.awwwards.com/sites/zane-zoe`,
+`https://dribbble.com/tags/digital-wedding-invitation`,
+`https://gsap.com/docs/v3/Plugins/ScrollTrigger/`,
+`https://swiperjs.com/get-started`,
+`https://github.com/darkroomengineering/lenis`.
+
+Keamanan buku tamu: `https://supabase.com/docs/guides/database/postgres/row-level-security`
+— tabel wajib RLS, `anon` hanya `select`/`insert`, jangan pakai `service_role` di klien.
+
+**Keputusan:** resep eksperimen memakai GSAP + ScrollTrigger + Swiper + Lenis dari CDN,
+tetapi **tidak diadopsi** ke `index.html` ini: SSOT repo menetapkan satu file tanpa build
+dan satu animasi signature (`.reveal` + IntersectionObserver). Menambah 4 CDN demi efek
+parallax/slider akan merusak prinsip itu dan berisiko pada HP entry-level. Pola yang tetap
+diambil dari riset: link personal `?tamu=`, urutan S1–S5, tombol Maps, RSVP WA, buku tamu
+realtime, dan pengaman `prefers-reduced-motion` / `<noscript>` (dua terakhir sudah ada).
