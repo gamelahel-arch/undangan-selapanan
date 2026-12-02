@@ -53,12 +53,13 @@ img{max-width:100%;display:block}
 
 /* ===== Splash: segel + dihapus dari DOM saat dibuka (pola 7-blessings) ===== */
 #splash{
-  position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px 18px;
+  position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px 18px;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
   background:
     radial-gradient(ellipse at 50% 28%,#3A2817 0%,var(--ink) 56%,#120C07 100%),
     var(--batik),
     var(--noise);
-  color:var(--krem);overflow:hidden;
+  color:var(--krem);
 }
 #splash::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--batik);opacity:.5;animation:batikDrift 60s linear infinite}
 @keyframes batikDrift{0%{background-position:0 0}100%{background-position:240px 240px}}
@@ -71,7 +72,7 @@ img{max-width:100%;display:block}
 @keyframes ornFloat{0%,100%{transform:translateY(0) rotate(0deg) translateZ(0)}50%{transform:translateY(-14px) rotate(6deg) translateZ(24px)}}
 @keyframes ornSpin{0%{transform:rotateY(0deg) rotateZ(0deg)}100%{transform:rotateY(360deg) rotateZ(360deg)}}
 #splash .inner{
-  position:relative;width:min(92vw,420px);padding:38px 24px 34px;text-align:center;z-index:2;
+  position:relative;width:min(92vw,420px);padding:38px 24px 34px;text-align:center;z-index:2;margin:auto;
 }
 /* Tombol eksplisit di atas .inner agar tap pasti menembus tombol, bukan pembungkus */
 #splash .open-all,
