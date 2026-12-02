@@ -49,16 +49,17 @@ img{max-width:100%;display:block}
 .hair{width:56px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--emas),transparent)}
 .rule{width:100%;height:1px;background:var(--line);margin:26px 0}
 
-/* ===== Splash: segel + tirai ===== */
+/* ===== Splash: segel + fade (bukan clip-path) ===== */
 #splash{
   position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px 18px;
   background:
     radial-gradient(ellipse at 50% 28%,#3A2817 0%,var(--ink) 56%,#120C07 100%),
     var(--noise);
-  color:var(--krem);overflow-y:auto;clip-path:inset(0);
-  transition:clip-path 1.05s cubic-bezier(.76,0,.24,1),opacity .5s ease .55s,visibility 0s linear 1.1s;
+  color:var(--krem);
+  opacity:1;visibility:visible;
+  transition:opacity .6s ease,visibility 0s linear .6s;
 }
-#splash.gone{clip-path:inset(0 0 100% 0);opacity:0;visibility:hidden;pointer-events:none}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s linear 0s}
 #splash .inner{
   position:relative;width:min(92vw,420px);padding:38px 24px 34px;text-align:center;
   transition:opacity .45s ease,transform .45s ease;
