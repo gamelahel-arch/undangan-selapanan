@@ -58,9 +58,10 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
 <body>
 <div id="splash">
   <div class="inner">
-    <div class="eyebrow">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
-    <h1 class="serif">Tasyakuran<br>Selapanan</h1>
-    <div class="arch"><span>[ Foto bayi — isi path di CONFIG.photos.hero ]</span></div>
+    <div class="eyebrow">Selapanan — Perayaan 35 Hari Si Kecil</div>
+    <h1 class="serif">Selapanan</h1>
+    <p class="serif" style="font-size:1.15rem;margin-top:-6px" data-k="child.name">...</p>
+    <div class="arch"><span>Foto si kecil — taruh di media/foto.jpg</span></div>
     <p class="eyebrow">Kepada Yth. <span class="js-guest">...</span></p>
     <button id="openBtn" type="button">BUKA UNDANGAN</button>
   </div>
@@ -72,19 +73,22 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   <!-- S1 SAMPUL / SALAM -->
   <section id="s1"><div class="wrap center">
     <div class="reveal">
-      <p class="eyebrow">Bismillahirrahmanirrahim</p>
+      <p class="eyebrow">Selamat Datang</p>
       <h2 data-k="child.name">...</h2>
+      <p class="note" id="parentLine"></p>
       <p class="serif doa" data-k="event.tagline">...</p>
       <p class="note">Selapanan — 35 hari setelah kelahiran</p>
       <div class="orn">✦ ✦ ✦</div>
     </div>
   </div></section>
 
-  <!-- S2 AYAT -->
+  <!-- S2 TENTANG SELAPANAN -->
   <section id="s2"><div class="wrap center">
     <div class="reveal">
-      <p class="eyebrow" data-k="prayer.reference">QS. Al-Furqan:74</p>
-      <p class="doa" data-k="prayer.text">...</p>
+      <p class="eyebrow">Tentang Selapanan</p>
+      <h2>35 Hari Penuh Cerita</h2>
+      <p class="doa center">Selapanan adalah perayaan kecil untuk menyambut hari ke-35 si kecil —
+      saat keluarga berkumpul dan berbagi cerita tentang tumbuhnya.</p>
       <div class="orn">✦</div>
     </div>
   </div></section>
@@ -93,13 +97,13 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   <section id="s3"><div class="wrap">
     <div class="reveal center">
       <p class="eyebrow">Detail Acara</p>
-      <h2>Tasyakuran Selapanan</h2>
+      <h2>Perayaan Selapanan</h2>
       <div class="grid">
         <div class="card"><span class="eyebrow">Hari</span><b data-k="schedule.day">...</b></div>
         <div class="card"><span class="eyebrow">Tanggal</span><b data-k="schedule.date">...</b></div>
-        <div class="card"><span class="eyebrow">Waktu</span><b data-k="schedule.time">...</b></div>
         <div class="card"><span class="eyebrow">Tempat</span><b data-k="location.name">...</b></div>
       </div>
+      <div id="sessions" class="note"></div>
       <p data-k="location.address">...</p>
       <a class="btn" id="mapBtn" href="#">Lihat Lokasi</a>
       <div id="countdown" class="note" hidden></div>
@@ -109,9 +113,9 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   <!-- S4 DOA & AQIQAH -->
   <section id="s4"><div class="wrap">
     <div class="reveal">
-      <p class="eyebrow center">Doa Ananda</p>
-      <p class="doa center" data-k="prayer.doaAnanda">...</p>
-      <p class="note center" data-k="aqiqah.details">...</p>
+      <p class="eyebrow center">Harapan untuk Loretta</p>
+      <p class="doa center">Tumbuh sehat, ceria, dan selalu dikelilingi kasih keluarga.</p>
+      <p class="note center">Terima kasih sudah menjadi bagian dari hari istimewa ini.</p>
       <div class="photos">
         <div class="ph">Foto 1 — ...</div>
         <div class="ph">Foto 2 — ...</div>
@@ -124,9 +128,9 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   <section id="s5"><div class="wrap center">
     <div class="reveal">
       <p class="eyebrow">Terima Kasih</p>
-      <h2>Mohon Doa Restu</h2>
-      <p class="note">Atas kehadiran dan doa Bapak/Ibu/Saudara/i.</p>
-      <a class="btn" id="rsvpBtn" href="#" aria-disabled="true">Konfirmasi via WhatsApp</a>
+      <h2>Sampai Jumpa</h2>
+      <p class="note">Kehadiran dan ucapan Bapak/Ibu/Saudara/i membuat hari ini lebih bermakna.</p>
+      <a class="btn" href="#gbForm">Tulis Ucapan</a>
 
       <div style="margin:46px auto 0;max-width:460px;text-align:left">
         <p class="eyebrow center">Buku Tamu</p>
@@ -141,20 +145,24 @@ footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted
   </div></section>
 </main>
 
-<footer>Undangan Digital Tasyakuran Selapanan — semua data diisi oleh pemilik acara.</footer>
+<footer>Undangan Digital Selapanan — Loretta Helena Elvata © 2026</footer>
 
 <script>
 /* ====== ISI DI SINI SAJA. Semua "..." wajib diganti sebelum dipakai. ====== */
 const CONFIG = {
-  child:   { name: "...", bornDate: "...", bornTime: "..." },
-  event:   { tagline: "...", title: "Tasyakuran Selapanan" },
-  prayer:  { reference: "QS. Al-Furqan:74", text: "...", doaAnanda: "..." },
-  schedule:{ day: "...", date: "...", time: "...", iso: "..." },
-  location:{ name: "...", address: "...", mapsUrl: "..." },
-  aqiqah:  { details: "..." },
+  child:   { name: "LORETTA HELENA ELVATA", bornDate: "...", bornTime: "..." },
+  parents: { father: "LAHEL HARDIANTO ELVATA", mother: "MARIA EPIFANIA WARIH DWIWIJAYANTI" },
+  event:   { tagline: "35 hari penuh cerita, penuh kasih.", title: "Selapanan Loretta" },
+  schedule:{ day: "Rabu", date: "16 Desember 2026", time: "12.00 & 18.00 WIB", iso: "2026-12-16T12:00:00+07:00" },
+  sessions:[
+    { label: "KELUARGA BESAR SDN JERUK SURABAYA", time: "12.00 WIB" },
+    { label: "KELUARGA BESAR KARYA WARNA INDONESIA", time: "18.00 WIB" }
+  ],
+  location:{ name: "Keputran", address: "GG 4 No 18A, Tegalsari, Surabaya",
+             mapsUrl: "https://www.google.com/maps/search/?api=1&query=Keputran+GG+4+No+18A+Tegalsari+Surabaya" },
   contact: { wa: "...", display: "..." },
-  music:   "...",            /* contoh: "/media/lagu.mp3", atau "..." jika tidak ada */
-  photos:  { hero: "..." },  /* taruh foto di folder /media lalu isi path-nya di sini */
+  music:   "media/music.mp3",
+  photos:  { hero: "..." },
   guest:   "..."
 };
 /* ======================================================================== */
@@ -175,13 +183,17 @@ const mapBtn = $('#mapBtn');
 if (isFilled(CONFIG.location.mapsUrl)) { mapBtn.href = CONFIG.location.mapsUrl; }
 else { mapBtn.textContent = "Lokasi — isi di CONFIG"; mapBtn.setAttribute('aria-disabled','true'); }
 
-const wa = (CONFIG.contact.wa || "").replace(/\D/g,'');
-const rsvp = $('#rsvpBtn');
-if (/^62\d{8,15}$/.test(wa)) {
-  const text = `Assalamu'alaikum, saya ${guest} ingin konfirmasi kehadiran di Tasyakuran Selapanan ${CONFIG.child.name}.`;
-  rsvp.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
-  rsvp.removeAttribute('aria-disabled');
-} else { rsvp.textContent = "WA — isi nomor di CONFIG"; }
+document.querySelector('#parentLine').textContent =
+  'Putri dari ' + CONFIG.parents.father + ' & ' + CONFIG.parents.mother;
+
+const sess = $('#sessions');
+CONFIG.sessions.forEach(s => {
+  const row = document.createElement('div');
+  row.style.cssText = 'margin:10px 0;padding:14px 16px;border:1px solid rgba(201,162,39,.28);border-radius:16px;background:rgba(255,255,255,.55)';
+  const who = document.createElement('b'); who.textContent = s.label;
+  const when = document.createElement('span'); when.textContent = ' — ' + s.time;
+  row.append(who, when); sess.appendChild(row);
+});
 
 if (isFilled(CONFIG.schedule.iso)) {
   const target = new Date(CONFIG.schedule.iso);
@@ -198,6 +210,7 @@ if (isFilled(CONFIG.schedule.iso)) {
 const audio = document.createElement('audio');
 if (isFilled(CONFIG.music)) {
   audio.src = CONFIG.music; audio.loop = true; audio.preload = 'none';
+  document.body.appendChild(audio);
   const btn = $('#musicBtn'); btn.hidden = false;
   btn.addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
 }
