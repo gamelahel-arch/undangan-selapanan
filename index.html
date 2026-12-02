@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasyakuran Selapanan — ...</title>
+<meta name="description" content="Undangan digital Tasyakuran Selapanan. Isi data lewat objek CONFIG di bawah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--krem:#F5EEDD;--emas:#C9A227;--sage:#A8C3A0;--coklat:#5A3A1A;--ink:#3A2E22;--muted:#665744}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow:hidden;color:var(--ink);font-family:Jost,system-ui,sans-serif;background:
+ radial-gradient(circle at 12% 8%,rgba(168,195,160,.30),transparent 34%),
+ radial-gradient(circle at 88% 82%,rgba(201,162,39,.18),transparent 36%),var(--krem)}
+body.opened{overflow-y:auto}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:720px;margin:auto;padding:64px 22px}
+.center{text-align:center}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:24px 0;background:var(--krem);transition:opacity .8s ease,visibility 0s linear .8s}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+#splash .inner{width:min(92vw,380px);text-align:center}
+.arch{height:250px;border:1px solid rgba(201,162,39,.55);border-radius:190px 190px 14px 14px;display:grid;place-items:center;margin:26px auto;color:var(--muted);font-size:12px;letter-spacing:.12em;background:rgba(255,255,255,.38)}
+.arch span{padding:0 18px}
+#openBtn{margin-top:8px;border:0;border-radius:999px;background:var(--coklat);color:#fff;padding:14px 34px;font:500 13px Jost,sans-serif;letter-spacing:.22em;cursor:pointer}
+#openBtn:hover{background:#6d4822}
+@media(max-height:600px){.arch{height:140px;margin:14px auto}#splash .inner h1{font-size:2rem}#splash{padding:8px 0}}
+
+/* Reveal: satu animasi signature, tanpa library eksternal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+section{min-height:70vh;display:flex;align-items:center}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:.35em 0}
+h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.05}
+h2{font-size:clamp(1.9rem,6vw,2.8rem)}
+p{line-height:1.75}
+.doa{font-size:clamp(1.05rem,4vw,1.35rem);font-style:italic;color:var(--coklat)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0}
+.card{background:rgba(255,255,255,.55);border:1px solid rgba(201,162,39,.28);border-radius:18px;padding:18px 12px}
+.card b{display:block;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--coklat);margin-top:8px}
+.btn{display:inline-block;margin:8px 6px 0;border:1px solid var(--emas);border-radius:999px;padding:11px 22px;color:var(--coklat);text-decoration:none;font-size:13px;background:rgba(255,255,255,.6);cursor:pointer}
+.btn:hover{background:rgba(201,162,39,.14)}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:26px}
+.ph{aspect-ratio:4/5;border:1px dashed rgba(168,195,160,.9);border-radius:20px;display:grid;place-items:center;color:var(--muted);font-size:11px;background:rgba(255,255,255,.35)}
+.orn{color:var(--emas);letter-spacing:.5em;font-size:13px}
+input,textarea{width:100%;border:1px solid rgba(201,162,39,.4);border-radius:12px;padding:12px;font:inherit;background:rgba(255,255,255,.7);margin:6px 0 14px;color:var(--ink)}
+.note{font-size:12px;color:var(--muted)}
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--emas);background:rgba(255,255,255,.85);cursor:pointer}
+footer{padding:34px 20px 60px;text-align:center;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="inner">
+    <div class="eyebrow">Assalamu'alaikum Warahmatullahi Wabarakatuh</div>
+    <h1 class="serif">Tasyakuran<br>Selapanan</h1>
+    <div class="arch"><span>[ Foto bayi — isi path di CONFIG.photos.hero ]</span></div>
+    <p class="eyebrow">Kepada Yth. <span class="js-guest">...</span></p>
+    <button id="openBtn" type="button">BUKA UNDANGAN</button>
+  </div>
+</div>
+
+<button id="musicBtn" type="button" hidden aria-label="Putar atau jeda musik">♪</button>
+
+<main>
+  <!-- S1 SAMPUL / SALAM -->
+  <section id="s1"><div class="wrap center">
+    <div class="reveal">
+      <p class="eyebrow">Bismillahirrahmanirrahim</p>
+      <h2 data-k="child.name">...</h2>
+      <p class="serif doa" data-k="event.tagline">...</p>
+      <p class="note">Selapanan — 35 hari setelah kelahiran</p>
+      <div class="orn">✦ ✦ ✦</div>
+    </div>
+  </div></section>
+
+  <!-- S2 AYAT -->
+  <section id="s2"><div class="wrap center">
+    <div class="reveal">
+      <p class="eyebrow" data-k="prayer.reference">QS. Al-Furqan:74</p>
+      <p class="doa" data-k="prayer.text">...</p>
+      <div class="orn">✦</div>
+    </div>
+  </div></section>
+
+  <!-- S3 DATA ACARA -->
+  <section id="s3"><div class="wrap">
+    <div class="reveal center">
+      <p class="eyebrow">Detail Acara</p>
+      <h2>Tasyakuran Selapanan</h2>
+      <div class="grid">
+        <div class="card"><span class="eyebrow">Hari</span><b data-k="schedule.day">...</b></div>
+        <div class="card"><span class="eyebrow">Tanggal</span><b data-k="schedule.date">...</b></div>
+        <div class="card"><span class="eyebrow">Waktu</span><b data-k="schedule.time">...</b></div>
+        <div class="card"><span class="eyebrow">Tempat</span><b data-k="location.name">...</b></div>
+      </div>
+      <p data-k="location.address">...</p>
+      <a class="btn" id="mapBtn" href="#">Lihat Lokasi</a>
+      <div id="countdown" class="note" hidden></div>
+    </div>
+  </div></section>
+
+  <!-- S4 DOA & AQIQAH -->
+  <section id="s4"><div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow center">Doa Ananda</p>
+      <p class="doa center" data-k="prayer.doaAnanda">...</p>
+      <p class="note center" data-k="aqiqah.details">...</p>
+      <div class="photos">
+        <div class="ph">Foto 1 — ...</div>
+        <div class="ph">Foto 2 — ...</div>
+        <div class="ph">Foto 3 — ...</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- S5 PENUTUP + RSVP -->
+  <section id="s5"><div class="wrap center">
+    <div class="reveal">
+      <p class="eyebrow">Terima Kasih</p>
+      <h2>Mohon Doa Restu</h2>
+      <p class="note">Atas kehadiran dan doa Bapak/Ibu/Saudara/i.</p>
+      <a class="btn" id="rsvpBtn" href="#" aria-disabled="true">Konfirmasi via WhatsApp</a>
+
+      <div style="margin:46px auto 0;max-width:460px;text-align:left">
+        <p class="eyebrow center">Buku Tamu</p>
+        <form id="gbForm">
+          <input id="gbName" maxlength="60" placeholder="Nama (isi sendiri)">
+          <textarea id="gbMsg" rows="3" maxlength="300" placeholder="Ucapan & doa"></textarea>
+          <button class="btn" type="submit">Kirim Ucapan</button>
+        </form>
+        <div id="gbList" class="note" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer>Undangan Digital Tasyakuran Selapanan — semua data diisi oleh pemilik acara.</footer>
+
+<script>
+/* ====== ISI DI SINI SAJA. Semua "..." wajib diganti sebelum dipakai. ====== */
+const CONFIG = {
+  child:   { name: "...", bornDate: "...", bornTime: "..." },
+  event:   { tagline: "...", title: "Tasyakuran Selapanan" },
+  prayer:  { reference: "QS. Al-Furqan:74", text: "...", doaAnanda: "..." },
+  schedule:{ day: "...", date: "...", time: "...", iso: "..." },
+  location:{ name: "...", address: "...", mapsUrl: "..." },
+  aqiqah:  { details: "..." },
+  contact: { wa: "...", display: "..." },
+  music:   "...",            /* contoh: "/media/lagu.mp3", atau "..." jika tidak ada */
+  photos:  { hero: "..." },  /* taruh foto di folder /media lalu isi path-nya di sini */
+  guest:   "..."
+};
+/* ======================================================================== */
+
+const $ = s => document.querySelector(s);
+const isFilled = v => v && v.trim() && v.trim() !== "...";
+
+document.title = CONFIG.event.title + " — " + CONFIG.child.name;
+document.querySelectorAll('[data-k]').forEach(el => {
+  const [group, key] = el.dataset.k.split('.');
+  el.textContent = (CONFIG[group] && CONFIG[group][key]) || "...";
+});
+
+const guest = new URLSearchParams(location.search).get('tamu') || CONFIG.guest || "...";
+document.querySelectorAll('.js-guest').forEach(el => el.textContent = guest);
+
+const mapBtn = $('#mapBtn');
+if (isFilled(CONFIG.location.mapsUrl)) { mapBtn.href = CONFIG.location.mapsUrl; }
+else { mapBtn.textContent = "Lokasi — isi di CONFIG"; mapBtn.setAttribute('aria-disabled','true'); }
+
+const wa = (CONFIG.contact.wa || "").replace(/\D/g,'');
+const rsvp = $('#rsvpBtn');
+if (/^62\d{8,15}$/.test(wa)) {
+  const text = `Assalamu'alaikum, saya ${guest} ingin konfirmasi kehadiran di Tasyakuran Selapanan ${CONFIG.child.name}.`;
+  rsvp.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text);
+  rsvp.removeAttribute('aria-disabled');
+} else { rsvp.textContent = "WA — isi nomor di CONFIG"; }
+
+if (isFilled(CONFIG.schedule.iso)) {
+  const target = new Date(CONFIG.schedule.iso);
+  const box = $('#countdown'); box.hidden = false;
+  const tick = () => {
+    const ms = target - Date.now();
+    box.textContent = ms > 0
+      ? `Tersisa ${Math.floor(ms/864e5)} hari lagi.`
+      : "Acara telah berlangsung — terima kasih atas doanya.";
+  };
+  tick(); setInterval(tick, 60000);
+}
+
+const audio = document.createElement('audio');
+if (isFilled(CONFIG.music)) {
+  audio.src = CONFIG.music; audio.loop = true; audio.preload = 'none';
+  const btn = $('#musicBtn'); btn.hidden = false;
+  btn.addEventListener('click', () => audio.paused ? audio.play().catch(()=>{}) : audio.pause());
+}
+
+$('#openBtn').addEventListener('click', () => {
+  document.body.classList.add('opened');
+  $('#splash').classList.add('gone');
+  if (isFilled(CONFIG.music)) audio.play().catch(()=>{});
+  setTimeout(() => {
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    document.querySelectorAll('#s1 .reveal').forEach(el => el.classList.add('in'));
+  }, 60);
+});
+
+const KEY = 'selapan-guestbook';
+let entries = [];
+try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { entries = []; }
+function renderGb(){
+  const box = $('#gbList'); box.textContent = '';
+  if (!entries.length) { box.textContent = 'Belum ada ucapan.'; return; }
+  entries.forEach(e => {
+    const row = document.createElement('div');
+    row.style.cssText = 'padding:8px 0;border-bottom:1px solid rgba(201,162,39,.2)';
+    const who = document.createElement('b'); who.textContent = e.n;
+    row.appendChild(who); row.appendChild(document.createElement('br'));
+    row.appendChild(document.createTextNode(e.m)); box.appendChild(row);
+  });
+}
+$('#gbForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#gbName').value.trim(), m = $('#gbMsg').value.trim();
+  if (!n || !m) return;
+  entries.unshift({ n, m, at: Date.now() });
+  localStorage.setItem(KEY, JSON.stringify(entries.slice(0, 50)));
+  e.target.reset(); renderGb();
+});
+renderGb();
+</script>
+</body>
+</html>
