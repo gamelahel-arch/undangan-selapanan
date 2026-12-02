@@ -124,14 +124,23 @@ img{max-width:100%;display:block}
 @media(max-height:620px){.seal{width:66px;height:66px;margin-bottom:14px}.seal .mono{font-size:1.6rem}#splash h1{font-size:2.6rem}#splash .inner{padding:24px 18px}}
 
 /* ===== Motion: satu gerakan signature ===== */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal{opacity:0;transform:translateY(28px) translateZ(0);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
+.reveal.in .tilt-card{animation:cardFloat 6s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)}50%{transform:perspective(900px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-4px)}}
+.tilt-card{transform-style:preserve-3d;will-change:transform;transition:transform .35s ease,box-shadow .35s ease}
+.tilt-card:hover{box-shadow:0 28px 70px rgba(28,19,12,.14)}
+/* Auto scroll control */
+#autoScrollBtn{position:fixed;right:16px;bottom:68px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,39,.65);background:rgba(28,19,12,.9);color:var(--emas-hi);font-size:11px;cursor:pointer;backdrop-filter:blur(4px);letter-spacing:0}
+#autoScrollBtn:hover{background:var(--ink-2)}
+#autoScrollBtn[aria-pressed="true"]{background:rgba(201,162,39,.22)}
 @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.3}50%{transform:scaleY(1);opacity:1}}
 @keyframes sealFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .seal{animation:sealFloat 6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+  .confetti-piece{display:none}
 }
 
 /* ===== Sections ===== */
@@ -159,7 +168,7 @@ p{line-height:1.8;margin:0 0 1em}
 
 /* S2 */
 .editorial{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(26px,5vw,64px);align-items:center;text-align:left}
-.numeral{font-family:var(--serif);font-size:clamp(7rem,25vw,12rem);line-height:.76;letter-spacing:-.05em;margin:0}
+.numeral{font-family:var(--serif);font-size:clamp(5.5rem,20vw,12rem);line-height:.9;letter-spacing:-.04em;margin:0;padding:.08em 0 .02em;overflow:visible}
 .numeral-cap{display:block;font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-top:18px}
 .editorial h2{margin:0 0 18px}
 .editorial .lead{font-family:var(--serif);font-size:clamp(1.06rem,3.6vw,1.25rem);color:var(--ink-3);line-height:1.7}
@@ -167,7 +176,7 @@ p{line-height:1.8;margin:0 0 1em}
 /* S3 */
 .event-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,72px);align-items:start;text-align:left}
 .big-day{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
-.big-date{font-family:var(--serif);font-size:clamp(7rem,24vw,11rem);line-height:.82;letter-spacing:-.04em;margin:6px 0 0}
+.big-date{font-family:var(--serif);font-size:clamp(6.5rem,22vw,11rem);line-height:.9;letter-spacing:-.03em;margin:6px 0 0;padding:.05em 0;overflow:visible}
 .big-month{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .countdown{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--emas-lo);margin-top:22px}
 .detail-row{display:grid;grid-template-columns:82px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
@@ -228,9 +237,10 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
 
 @media(max-width:720px){
   .editorial,.event-grid{grid-template-columns:1fr}
-  .numeral{font-size:clamp(6rem,34vw,9rem)}
-  .editorial{gap:18px}
-  .big-date{font-size:clamp(6.4rem,30vw,9rem)}
+  .numeral{font-size:clamp(5rem,24vw,8rem);line-height:.92}
+  .editorial{gap:18px;text-align:center}
+  .editorial > div:first-child{display:flex;flex-direction:column;align-items:center}
+  .big-date{font-size:clamp(5.8rem,28vw,8.5rem);line-height:.92}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
   .photo.big{grid-row:span 2}
   .closing .cta-row{grid-template-columns:1fr}
@@ -281,6 +291,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
 </div>
 
 <button id="musicBtn" type="button" hidden aria-label="Putar atau jeda musik" aria-pressed="false">♪</button>
+<button id="autoScrollBtn" type="button" aria-label="Putar/jeda auto scroll" aria-pressed="true" title="Auto scroll">▼</button>
 
 <main>
   <!-- S1 — Sampul dalam -->
@@ -506,6 +517,63 @@ if (isFilled(CONFIG.music)) {
 /* Buka undangan: pola 7-blessings — satu gesture, splash DIHAPUS dari DOM,
    confetti, scroll smooth. Tidak bergantung CSS transition. */
 const openBtn = $('#openBtn');
+/* ===== Auto-scroll sinematik (per section, naik/lanjut otomatis) ===== */
+var autoScrollOn = true;
+var autoScrollTimer = null;
+var autoScrollPausedByUser = false;
+var autoScrollResumeTimer = null;
+function getSections(){ return Array.prototype.slice.call(document.querySelectorAll('main > section')); }
+function currentSectionIndex(){
+  var secs = getSections(); var mid = window.scrollY + window.innerHeight * 0.35;
+  var idx = 0;
+  for (var i=0;i<secs.length;i++){ if (secs[i].offsetTop <= mid) idx = i; }
+  return idx;
+}
+function stopAutoScrollTimer(){ if (autoScrollTimer){ clearTimeout(autoScrollTimer); autoScrollTimer = null; } }
+function scheduleAutoScroll(delay){
+  stopAutoScrollTimer();
+  if (!autoScrollOn || !opened) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  autoScrollTimer = setTimeout(function(){
+    if (!autoScrollOn || !opened || autoScrollPausedByUser) return;
+    var secs = getSections(); if (!secs.length) return;
+    var idx = currentSectionIndex();
+    var next = idx + 1;
+    if (next >= secs.length){ autoScrollOn = false; syncAutoBtn(); return; } // berhenti di akhir
+    secs[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scheduleAutoScroll(5500); // jeda antar slide
+  }, delay || 4200);
+}
+function syncAutoBtn(){
+  var b = document.getElementById('autoScrollBtn');
+  if (!b) return;
+  b.setAttribute('aria-pressed', autoScrollOn ? 'true' : 'false');
+  b.textContent = autoScrollOn ? '❚❚' : '▼';
+  b.title = autoScrollOn ? 'Jeda auto scroll' : 'Mulai auto scroll';
+}
+function pauseAutoByUser(){
+  if (!opened) return;
+  autoScrollPausedByUser = true;
+  stopAutoScrollTimer();
+  if (autoScrollResumeTimer) clearTimeout(autoScrollResumeTimer);
+  // lanjutkan otomatis setelah 8 detik tidak ada interaksi
+  autoScrollResumeTimer = setTimeout(function(){ autoScrollPausedByUser = false; if (autoScrollOn) scheduleAutoScroll(1200); }, 8000);
+}
+['wheel','touchstart','touchmove','keydown','mousedown'].forEach(function(ev){
+  window.addEventListener(ev, function(e){
+    if (ev === 'keydown'){ var k=e.key||''; if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].indexOf(k)===-1) return; }
+    pauseAutoByUser();
+  }, {passive:true});
+});
+var autoBtn = document.getElementById('autoScrollBtn');
+if (autoBtn){
+  autoBtn.addEventListener('click', function(){
+    autoScrollOn = !autoScrollOn; autoScrollPausedByUser = false; syncAutoBtn();
+    if (autoScrollOn) scheduleAutoScroll(800); else stopAutoScrollTimer();
+  });
+}
+syncAutoBtn();
+
 let opened = false; // idempotent: guard against double-fire
 function spawnConfetti(){
   const holder = document.createElement('div');
@@ -537,6 +605,9 @@ const doOpen = () => {
     }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
     document.querySelectorAll('#s1 .reveal').forEach(el => el.classList.add('in'));
+    // Mulai auto-scroll sinematik setelah undangan terbuka
+    autoScrollPausedByUser = false;
+    scheduleAutoScroll(3500);
   }, 100);
 };
 /* Satu listener 'click' cukup: di browser modern (HP/Chrome/WA) tap mem-firing
@@ -549,6 +620,25 @@ if (openAll) openAll.addEventListener('click', doOpen);
    agar satu tap di mana pun dalam kotak splash langsung buka. */
 var innerSplash = document.querySelector('#splash .inner');
 if (innerSplash) innerSplash.addEventListener('click', doOpen);
+
+/* ===== Tilt 3D ringan pada kartu (desktop pointer) ===== */
+(function(){
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = document.querySelectorAll('#s3 .wrap > .reveal, .photo .frame');
+  Array.prototype.forEach.call(cards, function(card){
+    card.classList.add('tilt-card');
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(900px) rotateX(' + (-py*7).toFixed(2) + 'deg) rotateY(' + (px*7).toFixed(2) + 'deg) translateY(-2px)';
+    });
+    card.addEventListener('mouseleave', function(){
+      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+    });
+  });
+})();
 
 /* ===== Buku tamu Supabase ===== */
 const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
