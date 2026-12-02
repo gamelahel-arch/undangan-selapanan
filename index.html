@@ -226,6 +226,12 @@ p{line-height:1.8;margin:0 0 1em}
 input,textarea{width:100%;border:0;border-bottom:1px solid rgba(138,106,20,.4);border-radius:0;background:transparent;padding:13px 2px;font:400 15px/1.5 var(--sans);color:var(--ink);margin:0 0 12px;resize:vertical}
 input::placeholder,textarea::placeholder{color:rgba(108,90,70,.65)}
 input:focus,textarea:focus{outline:none;border-bottom-color:var(--emas)}
+.rsvp-form{max-width:440px;margin:30px auto 0;text-align:left;border:1px solid var(--line);padding:24px 22px;background:linear-gradient(180deg,rgba(255,253,249,.85),rgba(255,253,249,.5))}
+.rsvp-title{font-family:var(--serif);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep,#8a6a14);text-align:center;margin-bottom:16px}
+.rsvp-row{display:grid;gap:6px;margin-bottom:14px}
+.rsvp-row span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.rsvp-row input,.rsvp-row select{width:100%;padding:13px 14px;border:1px solid var(--line);background:rgba(255,253,249,.92);color:var(--ink);font:inherit;font-size:15px;outline:none;border-radius:0;appearance:none;margin:0}
+.rsvp-row input:focus,.rsvp-row select:focus{border-color:var(--emas)}
 .gb-list{margin-top:22px}
 .gb-item{padding:16px 0;border-bottom:1px solid var(--line)}
 .gb-item:last-child{border-bottom:0}
@@ -383,6 +389,15 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
           <a class="btn-line" href="#gbForm">Tulis Ucapan</a>
           <a class="btn-line" id="waBtn" href="#" hidden>Konfirmasi Kehadiran</a>
         </div>
+        <form class="rsvp-form" id="rsvpForm">
+          <p class="rsvp-title">Konfirmasi Kehadiran</p>
+          <label class="rsvp-row"><span>Nama</span><input id="rsvpName" maxlength="60" placeholder="Nama Anda" autocomplete="name"></label>
+          <label class="rsvp-row"><span>Kehadiran</span>
+            <select id="rsvpAttend"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select>
+          </label>
+          <label class="rsvp-row"><span>Jumlah Tamu</span><input id="rsvpGuests" type="number" min="1" max="20" value="1"></label>
+          <button class="btn-gold" type="submit" style="width:100%">Kirim Konfirmasi</button>
+        </form>
       </div>
 
       <div class="guestbook">
@@ -456,13 +471,44 @@ if (isFilled(CONFIG.child.bornDate)) {
     (isFilled(CONFIG.child.bornTime) ? ' pukul ' + CONFIG.child.bornTime : '');
 }
 
-/* Tombol WA: kondisional */
-if (isFilled(CONFIG.contact.wa)) {
-  const wb = $('#waBtn'); wb.hidden = false;
-  const pesan = `Assalamu'alaikum, saya ${guest} akan hadir di Selapanan ${CONFIG.child.name}.`;
-  wb.href = 'https://wa.me/' + CONFIG.contact.wa.replace(/\D/g,'') + '?text=' + encodeURIComponent(pesan);
-  wb.target = '_blank'; wb.rel = 'noopener noreferrer';
+/* Tombol WA: kondisional — isi pesan berdasarkan form RSVP */
+function buildWaHref(name, attend, count) {
+  var nm = (name && name !== '...') ? name : '...';
+  var text = '*KONFIRMASI KEHADIRAN — 7 Bulanan LAHEL & EPIFANIA*\n\n'
+    + 'Nama       : ' + nm + '\n'
+    + 'Kehadiran  : ' + attend + '\n'
+    + 'Jumlah Tamu: ' + count + ' orang\n\n'
+    + 'Terima kasih 🙏';
+  return 'https://wa.me/' + CONFIG.contact.wa.replace(/\D/g,'') + '?text=' + encodeURIComponent(text);
 }
+  var prefillName = (guest && guest !== 'Bapak/Ibu/Saudara/i') ? guest : '';
+  var wb = $('#waBtn');
+  if (wb) {
+    wb.hidden = false;
+    wb.href = buildWaHref(prefillName || '...', 'Hadir', 1);
+    wb.target = '_blank'; wb.rel = 'noopener noreferrer';
+  }
+var rsvpForm = $('#rsvpForm');
+var rsvpName = $('#rsvpName');
+var rsvpAttend = $('#rsvpAttend');
+var rsvpGuests = $('#rsvpGuests');
+if (rsvpName && prefillName) rsvpName.value = prefillName;
+function syncWaFromForm() {
+  if (!wb) return;
+  var nm = rsvpName ? rsvpName.value.trim() : '';
+  var at = rsvpAttend ? rsvpAttend.value : 'Hadir';
+  var ct = rsvpGuests ? (parseInt(rsvpGuests.value,10) || 1) : 1;
+  if (ct < 1) ct = 1;
+  wb.href = buildWaHref(nm || '...', at, ct);
+}
+if (rsvpName) rsvpName.addEventListener('input', syncWaFromForm);
+if (rsvpAttend) rsvpAttend.addEventListener('change', syncWaFromForm);
+if (rsvpGuests) rsvpGuests.addEventListener('input', syncWaFromForm);
+if (rsvpForm) rsvpForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  syncWaFromForm();
+  if (wb && wb.href) window.open(wb.href, '_blank', 'noopener');
+});
 
 /* Maps */
 const mapBtn = $('#mapBtn');
