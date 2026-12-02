@@ -285,7 +285,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
   <svg class="corner tr"><use href="#flourish"/></svg>
   <svg class="corner br"><use href="#flourish"/></svg>
   <svg class="corner bl"><use href="#flourish"/></svg>
-  <div class="inner" onclick="var s=document.getElementById('splash');if(s&&s.remove){s.remove();}else if(s){s.style.display='none';}document.body.style.overflow='auto';document.body.classList.add('opened');">
+  <div class="inner" onclick="if(window.__doOpen){window.__doOpen();}else{var s=document.getElementById('splash');if(s&&s.remove){s.remove();}else if(s){s.style.display='none';}document.body.style.overflow='auto';document.body.classList.add('opened');}">
     <button type="button" class="open-all" aria-label="Buka undangan">
       <span class="seal" id="archCover" aria-hidden="true"><span class="mono">L</span><span class="star">✦ ✦ ✦</span></span>
       <span class="seal-cta">Buka Undangan</span>
@@ -668,9 +668,10 @@ const doOpen = () => {
     scheduleAutoScroll(3500);
   }, 100);
 };
+window.__doOpen = doOpen;
+if (openBtn) openBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); doOpen(); });
 /* Satu listener 'click' cukup: di browser modern (HP/Chrome/WA) tap mem-firing
    'click' secara native. touchstart tambahan hanya bikin double-fire. */
-openBtn.addEventListener('click', doOpen);
 const openAll = document.querySelector('.open-all');
 if (openAll) openAll.addEventListener('click', doOpen);
 /* Seluruh kotak splash .inner juga bisa diklik (di beberapa browser Android, tap
