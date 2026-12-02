@@ -58,7 +58,12 @@ img{max-width:100%;display:block}
   color:var(--krem);overflow:hidden;
 }
 #splash .inner{
-  position:relative;width:min(92vw,420px);padding:38px 24px 34px;text-align:center;
+  position:relative;width:min(92vw,420px);padding:38px 24px 34px;text-align:center;z-index:2;
+}
+/* Tombol eksplisit di atas .inner agar tap pasti menembus tombol, bukan pembungkus */
+#splash .open-all,
+#splash #openBtn{
+  position:relative;z-index:3;pointer-events:auto;
 }
 #splash .inner::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,162,39,.45)}
 #splash .inner::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,39,.16)}
@@ -539,6 +544,10 @@ const doOpen = () => {
 openBtn.addEventListener('click', doOpen);
 const openAll = document.querySelector('.open-all');
 if (openAll) openAll.addEventListener('click', doOpen);
+/* Seluruh kotak splash .inner juga bisa diklik (di beberapa browser Android, tap
+   pada area pembungkus tidak selalu menembus tombol) — tambah listener di .inner
+   agar satu tap di mana pun dalam kotak splash langsung buka. */
+document.querySelector('#splash .inner')?.addEventListener('click', doOpen);
 
 /* ===== Buku tamu Supabase ===== */
 const SUPABASE_URL = 'https://arlrhltgfhxqwbdoaqyk.supabase.co';
