@@ -168,21 +168,30 @@ textarea{resize:vertical;line-height:1.55;font-size:.86rem}
     setStatus('Link untuk ' + trim(q('guestName').value) + ' siap dibagikan.');
     return false;
   }
-  function legacyCopy(el, ok, fail){
+  function legacyCopy(text, ok, fail){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
     try{
-      el.focus();
-      el.select();
+      ta.focus();
+      ta.select();
       if(document.execCommand && document.execCommand('copy')){ ok(); } else { fail(); }
     }catch(e){ fail(); }
+    document.body.removeChild(ta);
   }
   function copyFrom(id, label){
-    var el = q(id), text = el.value;
+    var text = q(id).value;
     function ok(){ setStatus(label + ' tersalin.'); }
     function fail(){ setStatus('Gagal menyalin otomatis. Pilih teksnya, lalu salin manual.'); }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(ok, function(){ legacyCopy(el, ok, fail); });
+      navigator.clipboard.writeText(text).then(ok, function(){ legacyCopy(text, ok, fail); });
     } else {
-      legacyCopy(el, ok, fail);
+      legacyCopy(text, ok, fail);
     }
   }
   window.__hostUpdate = update;
