@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1C130C">
+<title>Host — Undangan Selapanan Loretta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C130C;--ink-2:#2A1D12;--krem:#F4EBDA;--paper:#FBF6EA;
+  --emas:#C9A227;--emas-hi:#F4DFA0;--emas-lo:#8A6A14;
+  --muted:#6C5A46;--line:rgba(138,106,20,.28);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  --batik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%238A6A14' stroke-width='1' opacity='.18'%3E%3Ccircle cx='30' cy='30' r='18'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Ccircle cx='90' cy='30' r='18'/%3E%3Ccircle cx='90' cy='30' r='10'/%3E%3Ccircle cx='30' cy='90' r='18'/%3E%3Ccircle cx='30' cy='90' r='10'/%3E%3Ccircle cx='90' cy='90' r='18'/%3E%3Ccircle cx='90' cy='90' r='10'/%3E%3Cpath d='M60 0 L78 18 L60 36 L42 18 Z M60 84 L78 102 L60 120 L42 102 Z M0 60 L18 78 L36 60 L18 42 Z M84 60 L102 78 L120 60 L102 42 Z'/%3E%3Ccircle cx='60' cy='60' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--sans);
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(201,162,39,.12),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,rgba(146,168,139,.10),transparent 50%),
+    var(--batik),var(--noise),var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+.shell{width:min(100% - 32px,720px);margin:0 auto;padding:clamp(28px,6vh,64px) 0 80px}
+.card{
+  position:relative;overflow:hidden;padding:clamp(24px,5vw,46px);
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 32px 80px -40px rgba(0,0,0,.7);
+}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--batik);opacity:.35}
+.card>*{position:relative;z-index:1}
+.eyebrow{margin:0 0 10px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--emas-lo)}
+h1{margin:0;font-family:var(--serif);font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;color:var(--ink)}
+.lead{margin:14px 0 26px;font-size:.95rem;line-height:1.7;color:var(--muted);max-width:56ch}
+label{display:block;margin:0 0 8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+input[type=text],textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.7);
+  color:var(--ink);font-family:var(--sans);font-size:1rem;padding:14px 16px;outline:none;
+}
+input[type=text]:focus,textarea:focus{border-color:var(--emas-lo);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+textarea{resize:vertical;line-height:1.55;font-size:.86rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:0 18px;border:1px solid var(--emas-lo);border-radius:999px;
+  font:inherit;font-size:.82rem;letter-spacing:.08em;text-decoration:none;cursor:pointer;
+  background:transparent;color:var(--emas-lo);
+}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--emas-hi)}
+.btn:hover{background:var(--emas-lo);border-color:var(--emas-lo);color:#fff}
+.btn.primary:hover{background:#342312;border-color:#342312}
+.result{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.field{margin-bottom:18px}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.field-head .btn{min-height:38px;padding:0 14px;font-size:.72rem}
+.status{margin:6px 0 0;min-height:1.2em;font-size:.8rem;color:var(--emas-lo)}
+.hint{margin:18px 0 0;font-size:.75rem;line-height:1.6;color:var(--muted)}
+.foot{margin-top:20px;text-align:center;color:rgba(244,235,218,.45);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+@media(max-width:520px){.actions .btn{width:100%}.field-head{align-items:flex-start;flex-direction:column}.field-head .btn{align-self:flex-end}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<noscript><style>.result{display:block!important}</style></noscript>
+</head>
+<body>
+<main class="shell">
+  <section class="card">
+    <p class="eyebrow">Host · Undangan Digital</p>
+    <h1>Buat Link per Tamu</h1>
+    <p class="lead">Masukkan nama tamu, lalu bagikan undangan yang menyebut nama mereka langsung di halaman pembuka dan form konfirmasi kehadiran.</p>
+
+    <form id="hostForm" onsubmit="return false;">
+      <label for="guestName">Nama tamu</label>
+      <input id="guestName" type="text" placeholder="Contoh: Bapak Budi Santoso" autocomplete="off" onkeyup="if(window.__hostUpdate){window.__hostUpdate();}" onchange="if(window.__hostUpdate){window.__hostUpdate();}">
+      <div class="actions">
+        <button type="button" id="makeBtn" class="btn primary" onclick="if(window.__hostMake){window.__hostMake();}">Buat Link</button>
+        <a id="waBtn" class="btn" href="#" target="_blank" rel="noopener">Bagikan via WhatsApp</a>
+      </div>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <div class="field">
+        <div class="field-head">
+          <label for="guestLink">Link undangan</label>
+          <button type="button" class="btn" onclick="if(window.__hostCopyLink){window.__hostCopyLink();}">Salin Link</button>
+        </div>
+        <input id="guestLink" type="text" readonly onclick="this.select();">
+      </div>
+      <div class="field">
+        <div class="field-head">
+          <label for="waText">Pesan WhatsApp</label>
+          <button type="button" class="btn" onclick="if(window.__hostCopyText){window.__hostCopyText();}">Salin Pesan</button>
+        </div>
+        <textarea id="waText" rows="10" readonly onclick="this.select();"></textarea>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+
+    <p class="hint">Link dibuat otomatis memakai alamat situs ini. Nama tamu tersimpan di tautan (<code>?tamu=…</code>), jadi tidak perlu mengubah file undangan.</p>
+  </section>
+  <p class="foot">Selapanan · Loretta Helena Elvata</p>
+</main>
+
+<script>
+(function(){
+  var EVENT = {
+    name: 'LORETTA HELENA ELVATA',
+    day: 'Rabu',
+    date: '16 Desember 2026',
+    time: '12.00 & 18.00 WIB',
+    place: 'Keputran, GG 4 No 18A, Tegalsari, Surabaya',
+    maps: 'https://maps.app.goo.gl/F3muM6XdAHD5STUA6?g_st=atm',
+    parents: 'LAHEL HARDIANTO ELVATA & MARIA EPIFANIA WARIH DWIWIJAYANTI'
+  };
+  function q(id){ return document.getElementById(id); }
+  function trim(s){ return String(s).replace(/^\s+/,'').replace(/\s+$/,''); }
+  function rootUrl(){ return location.protocol + '//' + location.host + '/'; }
+  function param(key){
+    var s = location.search.replace(/^\?/,''), parts = s.split('&'), i, a;
+    for(i=0;i<parts.length;i++){
+      a = parts[i].split('=');
+      if(decodeURIComponent(a[0]) === key){
+        return decodeURIComponent((a[1] || '').replace(/\+/g,' '));
+      }
+    }
+    return '';
+  }
+  function buildLink(name){
+    return rootUrl() + '?tamu=' + encodeURIComponent(name);
+  }
+  function buildMessage(name, link){
+    return '*UNDANGAN SELAPANAN — ' + EVENT.name + '*\\n\\n' +
+      'Kepada Yth. ' + name + '\\n\\n' +
+      'Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Selapanan putri kami.\\n' +
+      '35 hari penuh cerita, penuh kasih.\\n\\n' +
+      'Hari/Tanggal: ' + EVENT.day + ', ' + EVENT.date + '\\n' +
+      'Waktu: ' + EVENT.time + '\\n' +
+      'Tempat: ' + EVENT.place + '\\n' +
+      'Peta: ' + EVENT.maps + '\\n\\n' +
+      'Undangan digital:\\n' + link + '\\n\\n' +
+      'Silakan buka undangan untuk melihat detail dan mengonfirmasi kehadiran.\\n' +
+      'Terima kasih atas perhatian dan doanya 🙏\\n\\n' + EVENT.parents;
+  }
+  function setStatus(msg){ if(q('status')){ q('status').textContent = msg; } }
+  function update(){
+    var name = trim(q('guestName').value);
+    if(!name){
+      q('result').hidden = true;
+      q('waBtn').href = '#';
+      return false;
+    }
+    var link = buildLink(name);
+    var text = buildMessage(name, link);
+    q('guestLink').value = link;
+    q('waText').value = text;
+    q('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    q('result').hidden = false;
+    return true;
+  }
+  function make(){
+    if(!update()){ setStatus('Isi nama tamu terlebih dahulu.'); return false; }
+    setStatus('Link untuk ' + trim(q('guestName').value) + ' siap dibagikan.');
+    return false;
+  }
+  function legacyCopy(el, ok, fail){
+    try{
+      el.focus();
+      el.select();
+      if(document.execCommand && document.execCommand('copy')){ ok(); } else { fail(); }
+    }catch(e){ fail(); }
+  }
+  function copyFrom(id, label){
+    var el = q(id), text = el.value;
+    function ok(){ setStatus(label + ' tersalin.'); }
+    function fail(){ setStatus('Gagal menyalin otomatis. Pilih teksnya, lalu salin manual.'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, function(){ legacyCopy(el, ok, fail); });
+    } else {
+      legacyCopy(el, ok, fail);
+    }
+  }
+  window.__hostUpdate = update;
+  window.__hostMake = make;
+  window.__hostCopyLink = function(){ copyFrom('guestLink','Link'); };
+  window.__hostCopyText = function(){ copyFrom('waText','Pesan'); };
+  var pre = param('name') || param('nama') || param('tamu');
+  if(pre){ q('guestName').value = pre; update(); }
+})();
+</script>
+</body>
+</html>
