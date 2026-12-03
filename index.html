@@ -412,7 +412,6 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
           <label class="rsvp-row"><span>Kehadiran</span>
             <select id="rsvpAttend"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select>
           </label>
-          <label class="rsvp-row"><span>Jumlah Tamu</span><input id="rsvpGuests" type="number" min="1" max="20" value="1"></label>
           <button class="btn-gold" type="submit" style="width:100%">Kirim Konfirmasi</button>
         </form>
       </div>
@@ -489,12 +488,11 @@ if (isFilled(CONFIG.child.bornDate)) {
 }
 
 /* Tombol WA: kondisional — isi pesan berdasarkan form RSVP */
-function buildWaHref(name, attend, count) {
+function buildWaHref(name, attend) {
   var nm = (name && name !== '...') ? name : '...';
   var text = '*KONFIRMASI KEHADIRAN — 7 Bulanan LAHEL & EPIFANIA*\n\n'
     + 'Nama       : ' + nm + '\n'
-    + 'Kehadiran  : ' + attend + '\n'
-    + 'Jumlah Tamu: ' + count + ' orang\n\n'
+    + 'Kehadiran  : ' + attend + '\n\n'
     + 'Terima kasih 🙏';
   return 'https://wa.me/' + CONFIG.contact.wa.replace(/\D/g,'') + '?text=' + encodeURIComponent(text);
 }
@@ -502,25 +500,21 @@ function buildWaHref(name, attend, count) {
   var wb = $('#waBtn');
   if (wb) {
     wb.hidden = false;
-    wb.href = buildWaHref(prefillName || '...', 'Hadir', 1);
+    wb.href = buildWaHref(prefillName || '...', 'Hadir');
     wb.target = '_blank'; wb.rel = 'noopener noreferrer';
   }
 var rsvpForm = $('#rsvpForm');
 var rsvpName = $('#rsvpName');
 var rsvpAttend = $('#rsvpAttend');
-var rsvpGuests = $('#rsvpGuests');
 if (rsvpName && prefillName) rsvpName.value = prefillName;
 function syncWaFromForm() {
   if (!wb) return;
   var nm = rsvpName ? rsvpName.value.trim() : '';
   var at = rsvpAttend ? rsvpAttend.value : 'Hadir';
-  var ct = rsvpGuests ? (parseInt(rsvpGuests.value,10) || 1) : 1;
-  if (ct < 1) ct = 1;
-  wb.href = buildWaHref(nm || '...', at, ct);
+  wb.href = buildWaHref(nm || '...', at);
 }
 if (rsvpName) rsvpName.addEventListener('input', syncWaFromForm);
 if (rsvpAttend) rsvpAttend.addEventListener('change', syncWaFromForm);
-if (rsvpGuests) rsvpGuests.addEventListener('input', syncWaFromForm);
 if (rsvpForm) rsvpForm.addEventListener('submit', function(e) {
   e.preventDefault();
   syncWaFromForm();
