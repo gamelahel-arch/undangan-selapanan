@@ -135,17 +135,17 @@ textarea{resize:vertical;line-height:1.55;font-size:.86rem}
     return rootUrl() + '?tamu=' + encodeURIComponent(name);
   }
   function buildMessage(name, link){
-    return '*UNDANGAN SELAPANAN — ' + EVENT.name + '*\\n\\n' +
-      'Kepada Yth. ' + name + '\\n\\n' +
-      'Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Selapanan putri kami.\\n' +
-      '35 hari penuh cerita, penuh kasih.\\n\\n' +
-      'Hari/Tanggal: ' + EVENT.day + ', ' + EVENT.date + '\\n' +
-      'Waktu: ' + EVENT.time + '\\n' +
-      'Tempat: ' + EVENT.place + '\\n' +
-      'Peta: ' + EVENT.maps + '\\n\\n' +
-      'Undangan digital:\\n' + link + '\\n\\n' +
-      'Silakan buka undangan untuk melihat detail dan mengonfirmasi kehadiran.\\n' +
-      'Terima kasih atas perhatian dan doanya 🙏\\n\\n' + EVENT.parents;
+    return '*UNDANGAN SELAPANAN — ' + EVENT.name + '*\n\n' +
+      'Kepada Yth. ' + name + '\n\n' +
+      'Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Selapanan putri kami.\n' +
+      '35 hari penuh cerita, penuh kasih.\n\n' +
+      'Hari/Tanggal: ' + EVENT.day + ', ' + EVENT.date + '\n' +
+      'Waktu: ' + EVENT.time + '\n' +
+      'Tempat: ' + EVENT.place + '\n' +
+      'Peta: ' + EVENT.maps + '\n\n' +
+      'Undangan digital:\n' + link + '\n\n' +
+      'Silakan buka undangan untuk melihat detail dan mengonfirmasi kehadiran.\n' +
+      'Terima kasih atas perhatian dan doanya 🙏\n\n' + EVENT.parents;
   }
   function setStatus(msg){ if(q('status')){ q('status').textContent = msg; } }
   function update(){
