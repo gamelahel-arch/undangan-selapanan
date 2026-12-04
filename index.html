@@ -85,6 +85,15 @@ img{max-width:100%;display:block}
 }
 #splash .inner::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,162,39,.45)}
 #splash .inner::after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,162,39,.16)}
+/* Foto bayi di halaman depan, sebelum tombol Buka Undangan */
+#splash .cover-photo{position:relative;z-index:3;margin:-22px -14px 20px;
+  height:clamp(150px,23vh,230px);overflow:hidden;border-radius:170px 170px 4px 4px;
+  border:1px solid rgba(201,162,39,.55);background:var(--ink-2);
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.9)}
+#splash .cover-photo img{width:100%;height:100%;object-fit:cover;object-position:62% center;display:block}
+#splash .cover-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(18,12,7,.32))}
+#splash.has-photo .inner{padding-top:26px;padding-bottom:24px}
 
 /* ===== Confetti: muncul saat dibuka, 60 partikel jatuh 4.5s (pola 7-blessings) ===== */
 #confetti{position:fixed;inset:0;z-index:59;pointer-events:none;overflow:hidden}
@@ -303,6 +312,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
   <svg class="corner bl"><use href="#flourish"/></svg>
   <div class="orn3d"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
   <div class="inner" onclick="if(window.__doOpen){window.__doOpen();}else{var s=document.getElementById('splash');if(s&&s.remove){s.remove();}else if(s){s.style.display='none';}document.body.style.overflow='auto';document.body.classList.add('opened');}">
+    <div class="cover-photo"><img src="media/hero-loretta.jpg" alt="LORETTA HELENA ELVATA"></div>
     <button type="button" class="open-all" aria-label="Buka undangan">
       <span class="seal" id="archCover" aria-hidden="true"><span class="mono">L</span><span class="star">✦ ✦ ✦</span></span>
       <span class="seal-cta">Buka Undangan</span>
@@ -450,7 +460,7 @@ const CONFIG = {
              mapsUrl: "https://maps.app.goo.gl/F3muM6XdAHD5STUA6?g_st=atm" },
   contact: { wa: "6285648771746", display: "+62 856-4877-1746" },
   music:   "media/lelo-ledung-20s.mp3",
-  photos:  { hero: "...", gallery: [] },
+  photos:  { hero: "media/hero-loretta.jpg", gallery: [] },
   guest:   "..."
 };
 /* ======================================================================== */
@@ -474,10 +484,9 @@ document.querySelectorAll('.js-guest').forEach(el => el.textContent = guest);
 
 /* Foto sampul: hanya dipasang kalau diisi */
 if (isFilled(CONFIG.photos.hero)) {
-  const img = document.createElement('img');
-  img.src = CONFIG.photos.hero; img.alt = CONFIG.child.name; img.decoding = 'async';
-  const cover = $('#archCover');
-  if (cover) cover.append(img);
+  const splashImg = $('#splash .cover-photo img');
+  if (splashImg) { splashImg.src = CONFIG.photos.hero; splashImg.alt = CONFIG.child.name; splashImg.decoding = 'async'; }
+  $('#splash').classList.add('has-photo');
 }
 
 /* Tanggal lahir: kondisional */
