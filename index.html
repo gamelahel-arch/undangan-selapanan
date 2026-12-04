@@ -201,7 +201,7 @@ p{line-height:1.8;margin:0 0 1em}
 .session{position:relative;padding:0 0 20px}
 .session:last-child{padding-bottom:0}
 .session::before{content:"";position:absolute;left:-23px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--krem);border:1px solid var(--emas)}
-.session b{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;line-height:1.7;color:var(--ink-3)}
+.session b{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;line-height:1.7;color:var(--ink-3);overflow-wrap:anywhere;word-break:break-word}
 .session span{font-family:var(--serif);font-size:.95rem;color:var(--muted)}
 .btn-line{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:1px solid var(--emas);border-radius:2px;color:var(--ink-3);text-decoration:none;font-size:9px;letter-spacing:.26em;text-transform:uppercase;background:transparent;transition:background .3s ease,color .3s ease,border-color .3s ease;cursor:pointer}
 .btn-line:hover{background:var(--ink);color:var(--krem);border-color:var(--ink)}
@@ -210,14 +210,19 @@ p{line-height:1.8;margin:0 0 1em}
 /* S4 */
 .quote{position:relative;font-family:var(--serif);font-style:italic;font-size:clamp(1.45rem,5.4vw,2.25rem);line-height:1.42;text-align:center;max-width:24ch;margin:8px auto 0;color:var(--ink-3)}
 .quote::before{content:"\201C";position:absolute;top:-.42em;left:50%;transform:translateX(-50%);font-size:4.2em;line-height:1;color:rgba(201,162,39,.32);font-style:normal;pointer-events:none}
-.gallery{display:grid;grid-template-columns:1.25fr .8fr;grid-template-rows:auto auto;gap:14px;margin-top:46px}
-.photo{margin:0;background:#fff;padding:10px 10px 0;border:1px solid rgba(138,106,20,.18);box-shadow:var(--shadow)}
-.photo.big{grid-row:span 2}
-.photo .frame{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(150deg,#F0E5D0,#E1D0B2);color:rgba(90,58,26,.5);font-family:var(--serif);font-style:italic;font-size:1rem;overflow:hidden}
-.photo:not(.big) .frame{aspect-ratio:1/1}
-.photo .frame .orn{font-style:normal;color:var(--emas);font-size:1.4rem}
-.photo img{width:100%;height:100%;object-fit:cover}
-.photo figcaption{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:11px 2px 12px;text-align:center}
+.gallery{display:flex;gap:12px;margin-top:36px;padding:2px 0 12px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.photo{flex:0 0 74vw;max-width:300px;margin:0;background:#fff;border:1px solid rgba(138,106,20,.18);box-shadow:var(--shadow);text-align:left;cursor:zoom-in;color:inherit;font:inherit;padding:8px 8px 0;appearance:none}
+.photo .frame{display:grid;place-items:center;aspect-ratio:3/4;background:linear-gradient(150deg,#F0E5D0,#E1D0B2);overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo figcaption,.photo .cap{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:9px 2px 10px;text-align:center;display:block}
+.gallery-hint{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center;margin:6px 0 0}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(12,8,5,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox img{max-width:94vw;max-height:82vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,39,.6);background:rgba(255,255,255,.08);color:#F4EBDA;font-size:16px;cursor:pointer}
+.lightbox .lb-nav{top:50%;right:auto;transform:translateY(-50%)}
+.lightbox .lb-prev{left:12px}
+.lightbox .lb-next{right:12px}
 
 /* S5 */
 .closing{position:relative;background:radial-gradient(ellipse at 50% 0%,#382616,var(--ink) 72%);color:var(--krem);padding:clamp(42px,9vw,72px) clamp(22px,5vw,54px);text-align:center;box-shadow:var(--shadow);overflow:hidden}
@@ -261,8 +266,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
   .editorial{gap:18px;text-align:center}
   .editorial > div:first-child{display:flex;flex-direction:column;align-items:center}
   .big-date{font-size:clamp(5rem,24vw,7.6rem);line-height:1.08;padding:.14em .03em .06em}
-  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
-  .photo.big{grid-row:span 2}
+  .photo{flex-basis:62vw;max-width:280px}
   .closing .cta-row{grid-template-columns:1fr}
   .scroll-cue{display:none}
 }
@@ -361,7 +365,7 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
           <p class="countdown" id="countdown" hidden></p>
         </div>
         <div>
-          <div class="detail-row"><span>Waktu</span><b data-k="schedule.time">12.00 &amp; 18.00 WIB</b></div>
+          <div class="detail-row"><span>Waktu</span><b data-k="schedule.time">11.00 &amp; 17.00 WIB</b></div>
           <div class="detail-row"><span>Tempat</span><b data-k="location.name">Keputran</b></div>
           <div class="detail-row"><span>Alamat</span><b data-k="location.address">GG 4 No 18A, Tegalsari, Surabaya</b></div>
           <div id="sessions" class="sessions"></div>
@@ -377,11 +381,8 @@ footer .mono{display:block;font-family:var(--serif);font-size:1.35rem;letter-spa
       <p class="eyebrow center">Harapan untuk <span data-k="child.name">LORETTA HELENA ELVATA</span></p>
       <p class="quote">Tumbuh sehat, ceria, dan selalu dikelilingi kasih keluarga.</p>
       <p class="note center" style="margin-top:30px">Terima kasih sudah menjadi bagian dari hari istimewa ini.</p>
-      <div class="gallery">
-        <figure class="photo big"><div class="frame"><span class="orn">✦</span></div><figcaption>Foto 1</figcaption></figure>
-        <figure class="photo"><div class="frame"><span class="orn">✦</span></div><figcaption>Foto 2</figcaption></figure>
-        <figure class="photo"><div class="frame"><span class="orn">✦</span></div><figcaption>Foto 3</figcaption></figure>
-      </div>
+      <div class="gallery" id="galleryTrack" aria-label="Galeri foto Loretta"></div>
+      <p class="gallery-hint">Geser untuk melihat foto ✦</p>
     </div>
   </div></section>
 
@@ -431,16 +432,24 @@ const CONFIG = {
   child:   { name: "LORETTA HELENA ELVATA", bornDate: "...", bornTime: "..." },
   parents: { father: "LAHEL HARDIANTO ELVATA", mother: "MARIA EPIFANIA WARIH DWIWIJAYANTI" },
   event:   { tagline: "35 hari penuh cerita, penuh kasih.", title: "Selapanan Loretta" },
-  schedule:{ day: "Rabu", date: "16 Desember 2026", time: "12.00 & 18.00 WIB", iso: "2026-12-16T12:00:00+07:00" },
+  schedule:{ day: "Rabu", date: "16 Desember 2026", time: "11.00 & 17.00 WIB", iso: "2026-12-16T11:00:00+07:00" },
   sessions:[
-    { label: "KELUARGA BESAR SDN JERUK SURABAYA", time: "12.00 WIB" },
-    { label: "KELUARGA BESAR KARYA WARNA INDONESIA", time: "18.00 WIB" }
+    { label: "KELUARGA BESAR SDN JERUK SURABAYA DAN KERABAT", time: "11.00 WIB" },
+    { label: "KELUARGA BESAR PT KARYA WARNA INDONESIA DAN KERABAT", time: "17.00 WIB" }
   ],
   location:{ name: "Keputran", address: "GG 4 No 18A, Tegalsari, Surabaya",
              mapsUrl: "https://maps.app.goo.gl/F3muM6XdAHD5STUA6?g_st=atm" },
   contact: { wa: "6285648771746", display: "+62 856-4877-1746" },
   music:   "media/lagu-selapanan.mp3",
-  photos:  { hero: "media/hero-loretta.jpg", gallery: [] },
+  photos:  { hero: "media/hero-loretta.jpg", gallery: [
+    "media/gallery/01-luxury-chanel.jpg",
+    "media/gallery/02-spa.jpg",
+    "media/gallery/03-mawar-burgundy.jpg",
+    "media/gallery/04-candy-land.jpg",
+    "media/gallery/05-luxury-dior.jpg",
+    "media/gallery/06-mawar-burgundy-2.jpg",
+    "media/gallery/07-candy-land-2.jpg"
+  ] },
   guest:   "..."
 };
 /* ======================================================================== */
@@ -550,15 +559,72 @@ if (isFilled(CONFIG.schedule.iso)) {
   tick(); setInterval(tick, 60000);
 }
 
-/* Galeri foto opsional: isi CONFIG.photos.gallery = ["media/foto1.jpg", ...] */
-const gallery = Array.isArray(CONFIG.photos.gallery) ? CONFIG.photos.gallery : [];
-document.querySelectorAll('.photo .frame').forEach((frame, i) => {
-  if (isFilled(gallery[i])) {
-    const img = document.createElement('img');
-    img.src = gallery[i]; img.alt = CONFIG.child.name + ' — foto ' + (i + 1); img.loading = 'lazy';
-    frame.replaceChildren(img);
+/* Galeri: auto-scroll kiri ke kanan + lightbox (pola seven-blessings, ES5-safe) */
+var gallery = Array.isArray(CONFIG.photos.gallery) ? CONFIG.photos.gallery : [];
+var galleryTrack = document.getElementById('galleryTrack');
+var lightbox = null;
+function closeLightbox(){
+  if (lightbox && lightbox.parentNode) lightbox.parentNode.removeChild(lightbox);
+  lightbox = null;
+}
+function showLightbox(idx){
+  closeLightbox();
+  if (!gallery.length) return;
+  var box = document.createElement('div'); box.className = 'lightbox'; lightbox = box;
+  var img = document.createElement('img');
+  var close = document.createElement('button'); close.type = 'button'; close.setAttribute('aria-label','Tutup foto'); close.textContent = '✕';
+  var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'lb-nav lb-prev'; prev.setAttribute('aria-label','Foto sebelumnya'); prev.textContent = '‹';
+  var next = document.createElement('button'); next.type = 'button'; next.className = 'lb-nav lb-next'; next.setAttribute('aria-label','Foto berikutnya'); next.textContent = '›';
+  var cur = idx;
+  function render(){ img.src = gallery[cur]; img.alt = CONFIG.child.name + ' — foto ' + (cur + 1); }
+  close.onclick = closeLightbox;
+  prev.onclick = function(){ cur = (cur - 1 + gallery.length) % gallery.length; render(); };
+  next.onclick = function(){ cur = (cur + 1) % gallery.length; render(); };
+  box.onclick = function(e){ if (e.target === box) closeLightbox(); };
+  box.appendChild(img); box.appendChild(close); box.appendChild(prev); box.appendChild(next);
+  document.body.appendChild(box); render();
+  if (typeof pauseAutoByUser === 'function') pauseAutoByUser();
+}
+if (galleryTrack && gallery.length) {
+  for (var gi = 0; gi < gallery.length; gi++) {
+    if (!isFilled(gallery[gi])) continue;
+    var fig = document.createElement('button');
+    fig.type = 'button'; fig.className = 'photo';
+    var frame = document.createElement('span'); frame.className = 'frame';
+    var img2 = document.createElement('img');
+    img2.src = gallery[gi]; img2.alt = CONFIG.child.name + ' — foto ' + (gi + 1); img2.loading = 'lazy';
+    frame.appendChild(img2);
+    var cap = document.createElement('span'); cap.className = 'cap'; cap.textContent = 'Foto ' + (gi + 1);
+    fig.appendChild(frame); fig.appendChild(cap);
+    (function(idx){ fig.onclick = function(){ showLightbox(idx); }; })(gi);
+    galleryTrack.appendChild(fig);
   }
-});
+  var galleryPaused = false;
+  var galleryInteracting = false;
+  var galleryResumeTimer = null;
+  var galleryLastLeft = 0;
+  function galleryStep(){
+    if (!galleryPaused && !galleryInteracting && !lightbox) {
+      galleryTrack.scrollLeft += 1.3;
+      if (galleryTrack.scrollLeft >= galleryTrack.scrollWidth - galleryTrack.clientWidth - 1) galleryTrack.scrollLeft = 0;
+    }
+    galleryLastLeft = galleryTrack.scrollLeft;
+    window.requestAnimationFrame(galleryStep);
+  }
+  galleryTrack.addEventListener('scroll', function(){
+    if (Math.abs(galleryTrack.scrollLeft - galleryLastLeft - 1.3) > 2) {
+      galleryInteracting = true;
+      if (galleryResumeTimer) clearTimeout(galleryResumeTimer);
+      galleryResumeTimer = setTimeout(function(){ galleryInteracting = false; }, 1500);
+    }
+    galleryLastLeft = galleryTrack.scrollLeft;
+  }, {passive:true});
+  galleryTrack.addEventListener('mouseenter', function(){ galleryPaused = true; });
+  galleryTrack.addEventListener('mouseleave', function(){ galleryPaused = false; });
+  galleryTrack.addEventListener('touchstart', function(){ galleryPaused = true; }, {passive:true});
+  galleryTrack.addEventListener('touchend', function(){ galleryPaused = false; });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) window.requestAnimationFrame(galleryStep);
+}
 
 /* Musik: hanya diputar setelah klik tamu */
 const audio = document.createElement('audio');
