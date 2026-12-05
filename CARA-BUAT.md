@@ -24,9 +24,39 @@ tanpa npm, tanpa akun Lovable, bisa di-host gratis.
   klik BUKA UNDANGAN → semua reveal masuk; submit buku tamu → baris masuk Supabase
   (data uji sudah dihapus). Tidak ada overflow horizontal di 390×844.
 
+## Pembaruan 2026-12-04 (KWI-3)
+
+PATCH OLEH: Gito/KWI-3/2026-12-04/Alasan: menyelaraskan panduan dengan versi yang sudah live/Versi 2026-12-04
+
+- Repo kanonik satu-satunya: `gamelahel-arch/undangan-selapanan` (branch `main`); jangan buat repo baru.
+- Live: Vercel `https://undangan-selapanan.vercel.app/` dan GitHub Pages
+  `https://gamelahel-arch.github.io/undangan-selapanan/`. Deploy Vercel:
+  `npx vercel --prod --yes --cwd .`. Setiap perubahan wajib di-commit/di-push dan di-deploy,
+  bukan berhenti di file lokal.
+- `index.html` tetap satu file tanpa build. ES5 wajib: dilarang `?.` / `??`
+  (gate: `grep -nE '\?\.|\?\?' index.html` harus kosong).
+- CONFIG saat ini: `schedule.time` **11.00 & 17.00 WIB**; `sessions` 11.00 WIB
+  (SDN Jeruk Surabaya) dan 17.00 WIB (PT Karya Warna Indonesia), keduanya "+ DAN KERABAT";
+  `schedule.iso` `2026-12-16T11:00:00+07:00`. File `host/index.html` juga sudah 11/17.
+- Cover splash: satu tombol `#openBtn` di bawah foto `media/hero-loretta.jpg`;
+  `#archCover` hanya dekorasi. Label "Undangan Digital Selapanan" sudah dihapus.
+- S1 pembuka: foto `media/hero-candy.jpg` tampil **penuh, tidak transparan**, di atas blok
+  teks (object-fit contain, max-height 52svh, lebar maks 380px).
+- Backsound: `media/lagu-selapanan.mp3` (1:58, mono 96 kbps), autoplay setelah klik Buka,
+  loop, toggle ♪.
+- Galeri S4: 7 foto nyata di `media/gallery/`, auto-scroll kiri→kanan ala Seven Blessings
+  (`scrollLeft` via `requestAnimationFrame`, pause saat interaksi, klik buka lightbox).
+  `scroll-snap` sengaja dimatikan karena mengganggu auto-scroll.
+- Tipografi mobile: label sesi `clamp(11px,2.9vw,13px)`; angka "16" di S3
+  `clamp(3rem,13.5vw,4.4rem)` (52.65px pada lebar 390px); confetti di belakang konten
+  (z-index 1) agar tidak menutupi teks.
+- Urutan kerja: edit → gate ES5 → cek viewport 390×844 (lokal + live) → commit/push →
+  deploy Vercel → verifikasi alias publik.
+
 Data yang **masih kosong / perlu diisi dari sumber sah** sebelum dibagikan:
-`child.bornDate`, `child.bornTime`, `contact.wa`, `photos.hero`,
-`event.quote` (ayat), `prayer.text`, dan `schedule.iso` untuk countdown.
+ `child.bornDate`, `child.bornTime`, `event.quote` (ayat), `prayer.text`,
+dan `guest` (jika sapaan khusus dipakai). `contact.wa`, `photos.hero`,
+`schedule.iso`, galeri, dan backsound sudah terisi di versi live.
 Dilarang mengarang nilai.
 
 ## Resep 8 langkah
@@ -58,7 +88,7 @@ Dilarang mengarang nilai.
 | `location {name, address, mapsUrl}` | sama |
 | `contact {whatsapp, whatsappDisplay}` | `contact {wa, display}` |
 | `dressCode {boy, girl, note}` | dihapus (bukan gender reveal) |
-| `music`, `photos`, `gallery`, `story` | `music`, `photos.hero` + 3 placeholder foto |
+| `music`, `photos`, `gallery`, `story` | `music`, `photos.hero` + 7 foto galeri nyata |
 
 Isi semua nilai `...` sendiri. Dilarang mengarang nama, tanggal, nomor WA, alamat, atau ayat.
 
@@ -68,8 +98,8 @@ Isi semua nilai `...` sendiri. Dilarang mengarang nama, tanggal, nomor WA, alama
 - **S2 Ayat** — label `QS. Al-Furqan:74`, teks ayat diisi sendiri (`...`).
 - **S3 Data Acara** — hari/tanggal/waktu/tempat + tombol Google Maps; countdown hanya
   muncul jika `schedule.iso` diisi.
-- **S4 Doa Ananda** — doa + keterangan aqiqah opsional + 3 slot foto.
-- **S5 Penutup** — terima kasih, RSVP WhatsApp, buku tamu (localStorage), footer.
+- **S4 Doa Ananda** — doa + galeri 7 foto nyata dengan auto-scroll horizontal.
+- **S5 Penutup** — terima kasih, RSVP WhatsApp, buku tamu Supabase, footer.
 
 ## 5 jebakan yang sudah dihindari
 
@@ -87,11 +117,13 @@ Isi semua nilai `...` sendiri. Dilarang mengarang nama, tanggal, nomor WA, alama
 ## Cara pakai
 
 1. Buka `index.html`, edit blok `CONFIG` (paling atas bagian `<script>`).
-2. Taruh foto bayi di folder `/media` dan isi `photos.hero`.
+2. Taruh foto bayi di folder `/media` (cover: `hero-loretta.jpg`, pembuka: `hero-candy.jpg`,
+   galeri: `media/gallery/01..07-*.jpg`) dan isi `photos.hero` / `photos.gallery`.
 3. Preview lokal: buka file di browser, atau `python -m http.server 8000` lalu
    `http://localhost:8000/`.
-4. Deploy gratis: GitHub Pages (repo baru, commit `index.html`, aktifkan Pages) atau
-   `vercel --prod --yes`. domain `*.lovable.app` tidak diperlukan.
+4. Deploy gratis: commit/push ke repo yang **sudah ada**
+   (`gamelahel-arch/undangan-selapanan`, branch `main`) lalu aktifkan GitHub Pages, atau
+   `npx vercel --prod --yes --cwd .`. Domain `*.lovable.app` tidak diperlukan.
 5. Bagikan link personal: `https://<domain>/?tamu=Nama%20Tamu`.
 
 Fakta pendukung: selapanan = 35 hari setelah kelahiran, berupa kenduri/bancakan dan doa
